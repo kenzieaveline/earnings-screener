@@ -30,8 +30,9 @@ environment does not have.**
 
 It will take a few minutes (intentionally rate-limited so Yahoo Finance doesn't
 block the requests). The 20 quietest matches are printed to the terminal and all
-matches are saved to `earnings_screener_results.csv`. If any tickers fail to
-download, they are listed at the end of the run. (`scikit-learn` is only needed
+matches are saved to `earnings_screener_results.csv`. Tickers with
+missing data are listed after screening; if there are many, Yahoo is probably
+rate-limiting you, so wait and rerun. (`scikit-learn` is only needed
 for the classifier described below.)
 
 ---
@@ -50,7 +51,8 @@ for the classifier described below.)
 3. Filters down to only tickers where:
    - Earnings are 30–180 days away (configurable)
    - YTD change is between -15% and +30% (configurable) — i.e. hasn't already run
-     hard, and hasn't crashed either
+     hard, and hasn't crashed either. Until April this is measured over the last 90
+     days instead (`run_up_pct`), because YTD restarts at zero each January
    - 30-day change is below 15% (configurable) — i.e. no recent spike either
    - Market cap is above $300M (avoids illiquid micro-caps)
 4. Adds `expected_move_pct`: the price of an at-the-money call plus put, as a % of
@@ -58,7 +60,7 @@ for the classifier described below.)
    all movement until that expiry, not just earnings day, so compare it only
    between stocks with similar earnings dates. Blank when options are too thin.
 5. Ranks the matches by `quiet_rank`: 1 is the stock that has moved least, up or
-   down, giving equal weight to its YTD and 30-day moves. It sets a research order;
+   down, giving equal weight to its `run_up_pct` and 30-day moves. It sets a research order;
    it does not predict returns.
 
 ## Tuning it
@@ -70,6 +72,7 @@ MIN_DAYS_TO_EARNINGS = 30
 MAX_DAYS_TO_EARNINGS = 180
 MIN_YTD_CHANGE_PCT   = -15.0
 MAX_YTD_CHANGE_PCT   = 30.0
+MIN_RUN_UP_DAYS      = 90
 MAX_30D_CHANGE_PCT   = 15.0
 MIN_MARKET_CAP       = 300_000_000
 ```

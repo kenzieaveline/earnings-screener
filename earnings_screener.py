@@ -38,6 +38,7 @@ MIN_DAYS_TO_EARNINGS = 30      # Don't bother with anything reporting sooner tha
 MAX_DAYS_TO_EARNINGS = 180     # Don't look further out than this (~6 months)
 MIN_YTD_CHANGE_PCT   = -15.0   # Exclude stocks that have already crashed hard YTD
 MAX_YTD_CHANGE_PCT   = 30.0    # Exclude stocks that have already run up hard YTD
+MIN_RUN_UP_DAYS      = 90      # Early in the year, apply the YTD limits to at least this many days
 MAX_30D_CHANGE_PCT   = 15.0    # Also exclude anything that's spiked hard in the last 30 days
 MIN_MARKET_CAP       = 300_000_000   # Skip illiquid micro caps below $300M
 REQUEST_DELAY_SEC    = 0.3     # Be polite to Yahoo Finance — avoid getting rate limited
@@ -125,21 +126,33 @@ def days_until(date_obj) -> int | None:
 FETCH_ERRORS: list[str] = []
 
 
-def price_changes(close: pd.Series, today: pd.Timestamp) -> tuple[float, float] | None:
+def price_changes(close: pd.Series, today: pd.Timestamp) -> dict | None:
     """
-    (YTD %, 30-calendar-day %) from a date-indexed close series.
+    Price changes (%) from a date-indexed close series.
 
-    YTD base is the last close of the previous year, or the first available close
-    for stocks listed this year. The 30-day base is the nearest trading day on or
-    before today - 30 days, matching pre_earnings_30d_momentum in the classifier.
+    ytd    : from the last close of the previous year.
+    run_up : same as ytd, but always covers at least MIN_RUN_UP_DAYS. YTD restarts
+             at zero each January, which would make every stock look quiet; from
+             April on the two are identical.
+    d30    : from the nearest trading day on or before today - 30 days, matching
+             pre_earnings_30d_momentum in the classifier.
+
+    Stocks listed too recently for ytd or run_up use their first available close.
     """
-    start_30d = close[close.index <= today - timedelta(days=30)]
-    if start_30d.empty:
+    if close[close.index <= today - timedelta(days=30)].empty:
         return None
-    prior_year = close[close.index < pd.Timestamp(today.year, 1, 1)]
-    ytd_base = prior_year.iloc[-1] if not prior_year.empty else close.iloc[0]
-    current = close.iloc[-1]
-    return (current / ytd_base - 1) * 100, (current / start_30d.iloc[-1] - 1) * 100
+
+    def change_since(date: pd.Timestamp) -> float:
+        before = close[close.index <= date]
+        base = before.iloc[-1] if not before.empty else close.iloc[0]
+        return (close.iloc[-1] / base - 1) * 100
+
+    year_end = pd.Timestamp(today.year - 1, 12, 31)
+    return {
+        "ytd":    change_since(year_end),
+        "run_up": change_since(min(year_end, today - timedelta(days=MIN_RUN_UP_DAYS))),
+        "d30":    change_since(today - timedelta(days=30)),
+    }
 
 
 def screen_ticker(ticker: str) -> dict | None:
@@ -149,17 +162,24 @@ def screen_ticker(ticker: str) -> dict | None:
         info = tk.info
 
         market_cap = info.get("marketCap")
-        if not market_cap or market_cap < MIN_MARKET_CAP:
+        if not market_cap:
+            FETCH_ERRORS.append(ticker)
+            return None
+        if market_cap < MIN_MARKET_CAP:
             return None
 
         # Earnings date
         try:
             cal = tk.get_earnings_dates(limit=4)
+            # yfinance returns nothing, rather than raising, when Yahoo rate-limits it
+            if cal is None or cal.empty:
+                FETCH_ERRORS.append(ticker)
+                return None
             now_naive = datetime.now()
             future_dates = [
                 d for d in cal.index
                 if d.to_pydatetime().replace(tzinfo=None) > now_naive
-            ] if cal is not None and not cal.empty else []
+            ]
             next_earnings = min(future_dates).to_pydatetime().replace(tzinfo=None) if future_dates else None
         except Exception:
             FETCH_ERRORS.append(ticker)
@@ -187,11 +207,10 @@ def screen_ticker(ticker: str) -> dict | None:
         if changes is None:
             return None
         current_price = close.iloc[-1]
-        ytd_change_pct, thirty_day_change_pct = changes
 
-        if not (MIN_YTD_CHANGE_PCT <= ytd_change_pct <= MAX_YTD_CHANGE_PCT):
+        if not (MIN_YTD_CHANGE_PCT <= changes["run_up"] <= MAX_YTD_CHANGE_PCT):
             return None
-        if thirty_day_change_pct > MAX_30D_CHANGE_PCT:
+        if changes["d30"] > MAX_30D_CHANGE_PCT:
             return None
 
         return {
@@ -202,8 +221,9 @@ def screen_ticker(ticker: str) -> dict | None:
             "market_cap_b": round(market_cap / 1e9, 2),
             "next_earnings_date": next_earnings.strftime("%Y-%m-%d"),
             "days_to_earnings": days_to_earn,
-            "ytd_change_pct": round(ytd_change_pct, 1),
-            "30d_change_pct": round(thirty_day_change_pct, 1),
+            "ytd_change_pct": round(changes["ytd"], 1),
+            "run_up_pct": round(changes["run_up"], 1),
+            "30d_change_pct": round(changes["d30"], 1),
             "analyst_target": info.get("targetMeanPrice"),
             "analyst_recommendation": info.get("recommendationKey", "n/a"),
             "pe_ratio": info.get("trailingPE"),
@@ -297,11 +317,11 @@ def rank_by_quietness(df: pd.DataFrame) -> pd.DataFrame:
     """
     Add quiet_rank (1 = has moved least) and sort by it.
 
-    Averages each stock's percentile for the size of its YTD move and of its
-    30-day move, up or down. Ties go to the larger company. This orders the
-    research list; it does not predict returns.
+    Averages each stock's percentile for the size of its run-up (YTD, or
+    90 days early in the year) and of its 30-day move, up or down. Ties go to the
+    larger company. This orders the research list; it does not predict returns.
     """
-    movement = (df["ytd_change_pct"].abs().rank(pct=True)
+    movement = (df["run_up_pct"].abs().rank(pct=True)
                 + df["30d_change_pct"].abs().rank(pct=True)) / 2
     df = (df.assign(_movement=movement)
             .sort_values(["_movement", "market_cap_b"], ascending=[True, False])
@@ -325,11 +345,12 @@ def run_screener():
         if row:
             results.append(row)
             print(f"   [MATCH] {ticker} -- earnings in {row['days_to_earnings']}d, "
-                  f"YTD {row['ytd_change_pct']}%, 30d {row['30d_change_pct']}%")
+                  f"run-up {row['run_up_pct']}%, 30d {row['30d_change_pct']}%")
         time.sleep(REQUEST_DELAY_SEC)
 
     if FETCH_ERRORS:
-        print(f"\n[!] {len(FETCH_ERRORS)} tickers failed to fetch and were NOT screened: "
+        print(f"\n[!] {len(FETCH_ERRORS)} tickers had missing data and were NOT screened "
+              f"(rate-limited or delisted; try again later): "
               f"{', '.join(FETCH_ERRORS)}")
 
     if not results:
