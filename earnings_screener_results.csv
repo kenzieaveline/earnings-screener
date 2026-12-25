@@ -1,240 +1,287 @@
 ticker,name,sector,current_price,market_cap_b,next_earnings_date,days_to_earnings,ytd_change_pct,30d_change_pct,analyst_target,analyst_recommendation,pe_ratio,expected_move_pct
-AVY,Avery Dennison Corporation,Consumer Cyclical,158.68,12.14,2026-07-21,30,-7.5,-3.5,200.3,none,17.849268,13.1
-COF,Capital One Financial Corporati,Financial Services,201.53,125.41,2026-07-21,30,3.1,5.1,254.66667,buy,62.200615,8.1
-DHR,Danaher Corporation,Healthcare,177.17,125.4,2026-07-21,30,-9.2,0.9,242.34782,strong_buy,34.335274,10.8
-KO,Coca-Cola Company (The),Consumer Defensive,79.39,341.57,2026-07-21,30,18.6,1.9,85.97417,buy,24.965408,4.4
-GPC,Genuine Parts Company,Consumer Cyclical,108.7,15.12,2026-07-21,30,-6.0,4.4,134.0,buy,252.79068,10.4
-IQV,"IQVIA Holdings, Inc.",Healthcare,167.77,28.0,2026-07-21,30,8.4,-6.1,225.47368,strong_buy,20.840994,13.6
-DHI,"D.R. Horton, Inc.",Consumer Cyclical,157.81,44.75,2026-07-21,30,28.5,8.1,168.23077,hold,14.817841,9.3
-LMT,Lockheed Martin Corporation,Industrials,510.95,117.81,2026-07-21,30,11.5,0.4,625.1579,hold,24.755331,7.7
-SYF,Synchrony Financial,Financial Services,75.26,25.32,2026-07-21,30,22.7,1.7,89.21739,buy,7.7908907,12.4
-OMC,Omnicom Group Inc.,Communication Services,71.35,20.34,2026-07-21,30,5.6,-6.2,102.83333,buy,,14.7
-RTX,RTX Corporation,Industrials,185.6,249.94,2026-07-21,30,28.6,5.4,215.72636,buy,34.821766,7.4
-SHW,Sherwin-Williams Company (The),Basic Materials,320.79,79.12,2026-07-21,30,-2.9,0.4,372.95,buy,30.756472,9.3
-MMM,3M Company,Industrials,160.6,83.76,2026-07-21,30,13.6,12.3,170.9679,buy,30.944124,7.1
-MSCI,MSCI Inc.,Financial Services,581.19,42.27,2026-07-21,30,8.2,-0.9,690.4375,buy,33.229847,10.6
-NOC,Northrop Grumman Corporation,Industrials,521.5,74.07,2026-07-21,30,6.4,-5.2,696.9514,none,16.337719,10.5
-CCI,Crown Castle Inc.,Real Estate,82.05,35.81,2026-07-22,31,-14.2,-8.9,99.07368,buy,34.620255,13.4
-NEE,"NextEra Energy, Inc.",Utilities,86.75,180.93,2026-07-22,31,24.8,-6.4,98.9,buy,22.017767,5.6
-TSLA,"Tesla, Inc.",Consumer Cyclical,400.49,1504.13,2026-07-22,31,24.3,-2.7,420.54633,buy,370.82404,10.1
-LVS,Las Vegas Sands Corp.,Consumer Cyclical,48.72,32.28,2026-07-22,31,19.2,-9.4,69.08947,buy,17.97786,9.8
-NVR,"NVR, Inc.",Consumer Cyclical,6490.93,17.52,2026-07-22,31,-9.3,8.0,7132.0,hold,15.847772,
-PHM,"PulteGroup, Inc.",Consumer Cyclical,126.96,24.18,2026-07-22,31,26.1,8.9,138.07692,buy,12.290417,12.9
-RJF,"Raymond James Financial, Inc.",Financial Services,155.86,30.37,2026-07-22,31,6.0,1.5,174.0,none,14.731569,9.8
-PKG,Packaging Corporation of Americ,Consumer Cyclical,229.02,20.41,2026-07-22,31,25.6,3.2,235.9,buy,27.861313,20.6
-PM,Philip Morris International Inc,Consumer Defensive,178.4,278.05,2026-07-22,31,0.8,4.3,193.85715,buy,25.12676,9.9
-IBM,International Business Machines,Technology,249.1,234.13,2026-07-22,31,-9.1,8.5,290.8857,buy,22.024757,11.3
-GD,General Dynamics Corporation,Industrials,350.01,94.65,2026-07-22,31,27.9,0.6,393.16763,buy,22.027061,7.9
-HAS,"Hasbro, Inc.",Consumer Cyclical,84.74,11.99,2026-07-22,31,27.6,-12.3,113.06667,buy,,13.2
-CME,CME Group Inc.,Financial Services,246.38,89.02,2026-07-22,31,-6.6,-13.7,305.93332,buy,21.004263,8.4
-TMO,Thermo Fisher Scientific Inc,Healthcare,464.61,172.66,2026-07-22,31,17.2,-2.0,599.1923,buy,25.514004,8.1
-TDY,Teledyne Technologies Incorpora,Technology,619.58,28.7,2026-07-22,31,27.3,-1.8,736.8461,buy,31.355263,17.9
-BX,Blackstone Inc.,Financial Services,123.79,151.3,2026-07-23,32,-6.8,1.2,143.45,buy,31.741026,10.2
-AMP,"Ameriprise Financial, Inc.",Financial Services,467.43,42.02,2026-07-23,32,-7.2,1.9,540.8182,buy,11.642092,11.7
-DLR,"Digital Realty Trust, Inc.",Real Estate,188.15,67.3,2026-07-23,32,10.4,-2.8,218.72414,buy,50.03989,11.2
-EW,Edwards Lifesciences Corporatio,Healthcare,87.36,50.3,2026-07-23,32,18.3,5.6,96.92308,buy,47.221622,10.9
-DOV,Dover Corporation,Industrials,223.57,30.11,2026-07-23,32,29.2,1.5,250.85,none,27.94625,10.8
-DOW,Dow Inc.,Basic Materials,31.73,22.87,2026-07-23,32,20.3,-14.1,42.25,buy,,11.0
-DGX,Quest Diagnostics Incorporated,Healthcare,195.0,21.59,2026-07-23,32,10.6,2.2,223.4375,buy,21.54696,7.9
-LH,Labcorp Holdings Inc.,Healthcare,255.82,20.98,2026-07-23,32,-1.3,-0.6,310.11765,buy,22.67908,8.5
-HON,Honeywell International Inc.,Industrials,229.01,145.11,2026-07-23,32,11.9,6.6,246.67192,buy,36.641598,7.7
-MCO,Moody's Corporation,Financial Services,450.67,78.72,2026-07-23,32,-3.3,-1.2,536.5,buy,32.352478,9.6
-WY,Weyerhaeuser Company,Real Estate,24.32,17.54,2026-07-23,32,-3.8,3.5,31.18182,buy,43.42857,11.7
-NDAQ,"Nasdaq, Inc.",Financial Services,82.24,46.51,2026-07-23,32,-3.3,-7.3,106.53333,buy,24.771084,12.1
-UNP,Union Pacific Corporation,Industrials,256.88,152.51,2026-07-23,32,18.1,-2.5,291.72726,buy,21.142387,6.5
-TXT,Textron Inc.,Industrials,89.47,15.56,2026-07-23,32,16.3,-2.3,103.45188,buy,17.074429,9.6
-VLTO,Veralto Corp,Industrials,84.02,20.64,2026-07-23,32,-12.7,-5.3,108.05882,buy,21.654638,12.6
-VRSN,"VeriSign, Inc.",Technology,264.64,24.08,2026-07-23,32,-4.6,-4.7,312.0,buy,29.24199,11.4
-ALLE,Allegion plc,Industrials,133.57,11.48,2026-07-23,32,-2.2,-2.0,164.07692,buy,18.247269,16.2
-CNP,"CenterPoint Energy, Inc (Holdin",Utilities,42.82,28.01,2026-07-23,32,22.5,1.9,46.125,buy,26.26994,6.7
-DECK,Deckers Outdoor Corporation,Consumer Cyclical,109.11,15.15,2026-07-23,32,7.3,6.2,126.85714,buy,15.542735,11.5
-KDP,Keurig Dr Pepper Inc.,Consumer Defensive,30.76,41.85,2026-07-23,32,-5.3,7.9,33.52941,buy,22.785185,10.3
-HBAN,Huntington Bancshares Incorpora,Financial Services,16.86,34.18,2026-07-23,32,10.4,5.1,19.83889,buy,12.969232,8.4
-AXP,American Express Company,Financial Services,338.0,230.63,2026-07-24,33,14.4,6.1,363.1071,buy,21.098625,7.7
-HCA,"HCA Healthcare, Inc.",Healthcare,375.17,83.23,2026-07-24,33,0.1,-12.4,503.57144,buy,12.919077,11.5
-LHX,"L3Harris Technologies, Inc.",Industrials,294.82,54.92,2026-07-24,33,20.0,-1.7,381.94736,buy,32.045654,9.7
-VZ,Verizon Communications Inc.,Communication Services,45.37,189.45,2026-07-24,33,16.1,-3.7,51.90435,buy,11.065854,7.1
-AON,Aon plc,Financial Services,317.74,67.86,2026-07-24,33,-10.0,1.3,382.3684,buy,17.448654,15.4
-WM,"Waste Management, Inc.",Industrials,214.6,86.18,2026-07-27,36,-6.0,-2.7,256.04,buy,31.056442,9.0
-RVTY,"Revvity, Inc.",Healthcare,100.0,11.16,2026-07-27,36,5.6,1.2,113.64286,buy,48.076923,29.6
-CINF,Cincinnati Financial Corporatio,Financial Services,170.2,26.33,2026-07-27,36,19.7,5.0,181.5,buy,9.736842,10.3
-ESS,"Essex Property Trust, Inc.",Real Estate,273.71,18.87,2026-07-28,37,0.1,2.4,286.84784,hold,30.753933,14.0
-CNC,Centene Corporation,Healthcare,61.02,30.13,2026-07-28,37,12.2,11.0,61.35294,buy,,15.8
-BXP,"BXP, Inc.",Real Estate,64.7,11.54,2026-07-28,37,-5.1,8.8,69.55,buy,32.51256,13.8
-ACGL,Arch Capital Group Ltd.,Financial Services,91.18,31.86,2026-07-28,37,1.1,-3.5,108.71053,buy,7.0138464,8.9
-CB,Chubb Limited,Financial Services,323.4,125.43,2026-07-28,37,14.6,1.0,345.0435,buy,11.439689,6.8
-PPG,"PPG Industries, Inc.",Basic Materials,118.25,26.36,2026-07-28,37,11.7,9.3,123.0,buy,16.941261,9.4
-RCL,Royal Caribbean Cruises Ltd.,Consumer Cyclical,312.51,83.81,2026-07-28,37,16.7,11.8,336.84616,buy,19.078756,12.8
-MDLZ,"Mondelez International, Inc.",Consumer Defensive,60.12,77.17,2026-07-28,37,-9.1,-1.9,67.20833,buy,29.762377,9.4
-SBUX,Starbucks Corporation,Consumer Cyclical,100.65,114.71,2026-07-28,37,10.9,-2.9,106.25,buy,76.83207,9.3
-ECL,Ecolab Inc.,Basic Materials,269.12,75.74,2026-07-28,37,4.1,5.2,317.14285,buy,36.367565,13.2
-BA,Boeing Company (The),Industrials,222.72,175.57,2026-07-28,37,12.1,-3.6,270.0,buy,87.68504,8.8
-CARR,Carrier Global Corporation,Industrials,71.81,59.64,2026-07-28,37,3.4,6.8,76.2513,buy,47.873333,15.1
-SYY,Sysco Corporation,Consumer Defensive,78.7,37.63,2026-07-28,37,8.4,8.0,86.86667,buy,21.86111,7.9
-V,Visa Inc.,Financial Services,327.24,622.33,2026-07-28,37,-2.6,2.1,398.83362,strong_buy,28.480417,6.2
-UPS,"United Parcel Service, Inc.",Industrials,104.86,89.13,2026-07-28,37,12.9,6.5,113.6,buy,16.967638,9.6
-QRVO,"Qorvo, Inc.",Technology,98.42,8.66,2026-07-28,37,23.2,10.6,91.46154,hold,27.187845,18.6
-FTV,Fortive Corporation,Technology,61.03,18.61,2026-07-29,38,16.7,0.2,63.625,none,35.899998,12.5
-INVH,Invitation Homes Inc.,Real Estate,28.41,16.88,2026-07-29,38,-12.2,-1.9,32.0,buy,29.905264,7.7
-ITW,Illinois Tool Works Inc.,Industrials,264.09,75.98,2026-07-29,38,12.5,3.3,274.54187,hold,24.52089,9.6
-KHC,The Kraft Heinz Company,Consumer Defensive,22.82,27.06,2026-07-29,38,-5.6,-1.7,23.47222,none,,7.0
-EXR,Extra Space Storage Inc,Real Estate,145.33,32.07,2026-07-29,38,4.1,2.5,155.7,buy,32.65843,9.7
-WAT,Waters Corporation,Healthcare,355.44,34.9,2026-07-29,38,3.7,1.4,400.27274,buy,45.221375,11.8
-SW,Smurfit WestRock plc,Consumer Cyclical,44.2,23.18,2026-07-29,38,7.6,7.4,53.46429,strong_buy,61.38889,32.8
-VICI,VICI Properties Inc.,Real Estate,26.28,28.3,2026-07-29,38,-13.3,-7.2,34.04348,buy,9.0,7.8
-WEC,"WEC Energy Group, Inc.",Utilities,112.17,36.54,2026-07-29,38,11.3,0.3,124.19444,buy,22.478958,11.7
-NSC,Norfolk Southern Corporation,Industrials,300.08,67.4,2026-07-29,38,20.7,-3.8,335.70587,none,25.259258,9.3
-MAA,Mid-America Apartment Communiti,Real Estate,132.5,15.81,2026-07-29,38,-6.7,1.6,141.58333,buy,40.151516,7.9
-PG,Procter & Gamble Company (The),Consumer Defensive,150.38,350.17,2026-07-29,38,-2.7,3.0,163.43478,buy,21.98538,6.2
-PFE,"Pfizer, Inc.",Healthcare,25.21,143.68,2026-07-29,38,12.5,-3.2,29.18778,buy,19.244274,5.3
-PRU,"Prudential Financial, Inc.",Financial Services,106.53,37.0,2026-07-29,38,7.7,8.6,100.46667,hold,10.982474,8.7
-ORLY,"O'Reilly Automotive, Inc.",Consumer Cyclical,86.84,71.97,2026-07-29,38,-3.2,-8.2,110.20833,buy,28.286644,10.0
-TT,Trane Technologies plc,Industrials,483.4,106.86,2026-07-29,38,16.0,3.1,521.5139,buy,36.90076,10.8
-UDR,"UDR, Inc.",Real Estate,37.56,13.92,2026-07-29,38,-4.1,1.7,40.54762,buy,25.551022,9.4
-FE,FirstEnergy Corp.,Utilities,46.45,26.87,2026-07-29,38,21.1,2.8,52.15385,buy,25.244566,8.4
-EQIX,"Equinix, Inc.",Real Estate,1092.19,107.72,2026-07-29,38,26.5,2.9,1197.1072,buy,75.741325,10.7
-PSA,Public Storage,Real Estate,318.12,55.86,2026-07-29,38,14.2,3.8,328.25,buy,32.89762,9.4
-REG,Regency Centers Corporation,Real Estate,76.88,14.37,2026-07-29,38,12.5,-0.3,84.63158,buy,26.419243,
-LII,"Lennox International, Inc.",Industrials,532.43,18.53,2026-07-29,38,-2.2,1.1,570.06665,buy,23.64254,11.0
-EG,"Everest Group, Ltd.",Financial Services,335.63,13.28,2026-07-29,38,0.7,-4.0,388.26666,buy,6.835642,11.3
-AVB,"AvalonBay Communities, Inc.",Real Estate,177.32,25.16,2026-07-29,38,-11.0,-4.6,196.77779,buy,21.97274,9.5
-ALGN,"Align Technology, Inc.",Healthcare,182.08,13.04,2026-07-29,38,0.2,8.1,209.07143,buy,30.601683,19.6
-CVNA,Carvana Co.,Consumer Cyclical,66.56,73.01,2026-07-29,38,4.0,-16.8,92.09524,buy,38.697674,20.1
-AWK,"American Water Works Company, I",Utilities,125.07,24.42,2026-07-29,38,-9.1,-0.2,135.54546,hold,22.175533,8.3
-GEHC,GE HealthCare Technologies Inc.,Healthcare,61.59,28.02,2026-07-29,38,-13.4,0.4,79.72222,buy,14.769784,13.7
-GRMN,Garmin Ltd.,Technology,234.2,45.17,2026-07-29,38,19.0,-2.8,262.42856,none,26.109251,14.4
-CRH,CRH PLC,Basic Materials,111.24,74.33,2026-07-30,39,27.1,-0.9,142.66028,strong_buy,20.599998,13.7
-CBRE,CBRE Group Inc,Real Estate,131.55,38.52,2026-07-30,39,-1.7,-10.3,177.16667,buy,30.034246,12.1
-CTVA,"Corteva, Inc.",Basic Materials,78.59,52.56,2026-07-30,39,7.6,-0.4,90.04762,buy,42.48108,10.3
-MO,"Altria Group, Inc.",Consumer Defensive,69.12,115.42,2026-07-30,39,23.5,1.6,70.36364,none,14.430063,6.9
-PPL,PPL Corporation,Utilities,35.38,26.62,2026-07-30,39,8.1,-3.0,41.2,none,21.705523,10.0
-REGN,"Regeneron Pharmaceuticals, Inc.",Healthcare,609.94,63.95,2026-07-30,39,20.3,-13.9,833.3061,buy,14.880214,9.0
-ES,Eversource Energy (D/B/A),Utilities,69.59,26.17,2026-07-30,39,16.4,5.0,72.16667,hold,14.901498,15.6
-CPT,Camden Property Trust,Real Estate,108.99,10.8,2026-07-30,39,-1.9,4.7,114.26136,buy,30.529411,12.1
-DTE,DTE Energy Company,Utilities,147.56,30.7,2026-07-30,39,14.3,3.9,159.25,buy,24.269737,15.2
-IR,Ingersoll Rand Inc.,Industrials,77.91,30.49,2026-07-30,39,-3.0,0.6,93.2,buy,52.641895,14.4
-HIG,"The Hartford Insurance Group, I",Financial Services,128.25,35.16,2026-07-30,39,3.5,-2.9,147.65,buy,9.025334,8.8
-HSY,The Hershey Company,Consumer Defensive,172.63,35.02,2026-07-30,39,3.7,-7.0,217.13635,buy,32.147114,10.0
-HII,"Huntington Ingalls Industries, ",Industrials,285.43,11.25,2026-07-30,39,23.8,-8.9,387.9091,none,18.558517,13.6
-EXC,Exelon Corporation,Utilities,45.81,46.87,2026-07-30,39,11.4,4.1,49.33333,none,16.78022,7.8
-CI,The Cigna Group,Healthcare,279.27,73.88,2026-07-30,39,-9.2,-1.1,340.5,buy,11.17527,8.0
-CMS,CMS Energy Corporation,Utilities,73.38,22.67,2026-07-30,39,9.5,-0.0,79.78571,buy,20.270718,11.5
-BMY,Bristol-Myers Squibb Company,Healthcare,54.0,110.27,2026-07-30,39,21.0,-4.0,63.08,none,15.126051,7.4
-AOS,A.O. Smith Corporation,Industrials,58.22,8.02,2026-07-30,39,-5.3,-3.3,70.45455,hold,15.525333,14.3
-APTV,Aptiv PLC,Consumer Cyclical,63.68,13.48,2026-07-30,39,-5.0,11.5,78.21053,strong_buy,37.904762,16.9
-APD,"Air Products and Chemicals, Inc",Basic Materials,280.21,62.4,2026-07-30,39,6.4,-5.0,327.85666,buy,29.495789,8.9
-AMZN,"Amazon.com, Inc.",Consumer Cyclical,244.39,2628.93,2026-07-30,39,16.5,-9.9,312.98715,strong_buy,31.656736,9.6
-ABBV,AbbVie Inc.,Healthcare,216.49,382.49,2026-07-30,39,20.6,6.8,253.55173,buy,106.12255,7.2
-AEP,American Electric Power Company,Utilities,127.69,69.48,2026-07-30,39,29.5,-2.4,144.09525,buy,18.917038,13.0
-AEE,Ameren Corporation,Utilities,108.67,30.07,2026-07-30,39,18.0,0.6,119.86667,buy,19.544964,12.1
-VMC,Vulcan Materials Company (Holdi,Basic Materials,302.84,39.29,2026-07-30,39,19.2,5.0,326.72726,buy,35.839054,9.2
-WTW,Willis Towers Watson Public Lim,Financial Services,255.2,24.1,2026-07-30,39,-13.6,-1.1,331.6842,buy,14.994124,14.4
-YUM,"Yum! Brands, Inc.",Consumer Cyclical,151.99,41.89,2026-07-30,39,11.4,-2.9,173.7143,buy,24.514517,9.1
-XEL,Xcel Energy Inc.,Utilities,77.41,48.32,2026-07-30,39,19.7,-3.0,91.38889,strong_buy,22.30836,7.9
-SO,Southern Company (The),Utilities,93.09,104.94,2026-07-30,39,7.7,1.5,101.28947,hold,23.808182,6.2
-MA,Mastercard Incorporated,Financial Services,489.79,432.77,2026-07-30,39,-7.6,-2.2,644.8889,strong_buy,28.327934,6.6
-MSI,"Motorola Solutions, Inc.",Technology,395.17,65.6,2026-07-30,39,-1.6,-8.5,506.54544,buy,31.84287,12.9
-NET,"Cloudflare, Inc.",Technology,224.06,79.53,2026-07-30,39,25.0,-12.7,243.1129,buy,,16.6
-MTD,"Mettler-Toledo International, I",Healthcare,1144.84,23.13,2026-07-30,39,-0.8,-13.2,1327.8334,buy,26.880487,16.3
-PCG,Pacific Gas & Electric Co.,Utilities,16.48,36.29,2026-07-30,39,19.9,1.8,22.59375,none,12.775194,11.0
-MAS,Masco Corporation,Industrials,74.38,15.01,2026-07-30,39,23.8,3.9,80.82353,buy,18.41089,13.1
-TROW,"T. Rowe Price Group, Inc.",Financial Services,107.65,23.07,2026-07-31,40,21.5,5.2,97.83333,hold,11.550429,10.9
-CHD,"Church & Dwight Company, Inc.",Consumer Defensive,95.63,22.66,2026-07-31,40,0.5,2.2,102.52632,buy,31.457237,6.8
-XOM,Exxon Mobil Corporation,Energy,137.81,571.22,2026-07-31,40,24.0,-5.3,169.90909,buy,23.200336,8.8
-LIN,Linde plc,Basic Materials,512.15,236.79,2026-07-31,40,13.9,4.0,545.44,buy,34.007305,8.8
-LYB,LyondellBasell Industries NV,Basic Materials,60.07,19.39,2026-07-31,40,10.9,-15.1,80.35294,none,,17.2
-CBOE,"Cboe Global Markets, Inc.",Financial Services,249.1,26.07,2026-07-31,40,10.8,-26.3,326.92856,hold,21.272417,14.9
-CVX,Chevron Corporation,Energy,173.63,345.8,2026-07-31,40,21.0,-4.0,216.04349,buy,30.196522,8.6
-CL,Colgate-Palmolive Company,Consumer Defensive,89.48,71.6,2026-07-31,40,4.5,2.4,95.85,buy,34.682175,7.8
-BRK-B,Berkshire Hathaway Inc. New,Financial Services,489.46,1055.69,2026-08-01,41,1.0,3.0,520.3333,none,14.575937,5.4
-PLTR,Palantir Technologies Inc.,Technology,128.47,307.98,2026-08-03,43,-6.4,-6.3,182.75407,buy,144.34831,18.4
-O,Realty Income Corporation,Real Estate,60.24,56.17,2026-08-03,43,11.2,-2.1,67.9,buy,49.37705,5.5
-TSN,"Tyson Foods, Inc.",Consumer Defensive,55.46,19.53,2026-08-03,43,5.5,-17.7,70.91667,hold,43.669292,11.7
-OKE,"ONEOK, Inc.",Energy,85.03,53.57,2026-08-03,43,8.9,-1.0,95.47619,buy,15.156862,9.7
-WMB,"Williams Companies, Inc. (The)",Energy,73.12,89.43,2026-08-03,43,24.7,1.0,82.89957,buy,32.070175,8.5
-VRTX,Vertex Pharmaceuticals Incorpor,Healthcare,451.63,114.63,2026-08-03,43,2.4,6.3,548.68964,buy,26.802967,12.3
-FANG,"Diamondback Energy, Inc.",Energy,183.5,51.62,2026-08-03,43,26.5,-3.1,232.82759,buy,189.17525,13.2
-L,Loews Corporation,Financial Services,107.28,22.07,2026-08-03,43,20.6,2.8,,none,13.648854,9.2
-IDXX,"IDEXX Laboratories, Inc.",Healthcare,562.09,44.34,2026-08-03,43,7.3,-1.8,709.1429,none,41.330147,17.8
-NWSA,News Corporation,Communication Services,25.28,13.76,2026-08-04,44,-10.2,-6.5,35.175,none,32.0,19.0
-PEG,Public Service Enterprise Group,Utilities,79.89,39.81,2026-08-04,44,0.5,3.5,89.63889,none,17.674778,6.2
-NWS,News Corporation,Communication Services,28.75,15.64,2026-08-04,44,-11.2,-6.8,,none,36.392403,
-DUK,Duke Energy Corporation (Holdin,Utilities,123.86,96.56,2026-08-04,44,11.1,0.0,137.83333,buy,19.055386,7.4
-DVN,Devon Energy Corporation,Energy,42.12,48.58,2026-08-04,44,26.0,-6.4,60.80769,strong_buy,11.732591,11.8
-DOC,"Healthpeak Properties, Inc.",Real Estate,19.56,13.49,2026-08-04,44,22.5,0.5,21.27778,buy,61.125,12.8
-EQR,Equity Residential,Real Estate,64.09,24.76,2026-08-04,44,-2.9,-2.7,71.55556,buy,25.635998,7.1
-HSIC,"Henry Schein, Inc.",Healthcare,79.92,9.1,2026-08-04,44,11.0,13.4,88.06667,buy,24.145016,13.3
-ETN,"Eaton Corporation, PLC",Industrials,421.77,163.77,2026-08-04,44,28.8,6.0,451.73297,buy,41.309498,16.5
-KIM,Kimco Realty Corporation (HC),Real Estate,24.38,16.44,2026-08-04,44,22.2,4.7,25.81818,buy,28.022987,13.9
-J,Jacobs Solutions Inc.,Industrials,120.97,14.28,2026-08-04,44,-4.0,-1.1,158.26666,buy,35.684364,15.7
-IFF,International Flavors & Fragran,Basic Materials,76.72,19.59,2026-08-04,44,6.6,-1.4,91.65556,buy,23.752323,11.2
-BALL,Ball Corporation,Consumer Cyclical,57.72,15.37,2026-08-04,44,4.1,-0.8,70.78571,buy,16.827988,9.0
-APO,"Apollo Global Management, Inc. ",Financial Services,137.5,79.27,2026-08-04,44,3.8,8.1,150.375,buy,85.9375,13.1
-AMGN,Amgen Inc.,Healthcare,337.6,182.21,2026-08-04,44,20.2,3.4,352.76666,buy,23.47705,9.7
-TAP,Molson Coors Beverage Company,Consumer Defensive,39.4,7.39,2026-08-04,44,-14.5,-7.6,46.0,hold,,14.0
-TDG,Transdigm Group Incorporated,Industrials,1328.31,74.3,2026-08-04,44,-1.6,7.0,1524.5,buy,41.496723,10.0
-SWKS,"Skyworks Solutions, Inc.",Technology,72.45,10.9,2026-08-04,44,4.7,12.4,72.52941,hold,30.187498,21.3
-ALL,Allstate Corporation (The),Financial Services,221.17,56.93,2026-08-05,45,15.5,4.1,240.86365,buy,4.8920593,10.0
-STE,STERIS plc (Ireland),Healthcare,202.61,19.75,2026-08-05,45,-13.3,-4.9,256.85715,buy,25.582071,15.1
-TECH,Bio-Techne Corp,Healthcare,57.94,9.07,2026-08-05,45,16.8,14.0,61.30769,buy,82.77143,3.6
-TKO,"TKO Group Holdings, Inc.",Communication Services,198.78,37.99,2026-08-05,45,15.4,6.4,234.38889,buy,74.17164,16.9
-UBER,"Uber Technologies, Inc.",Technology,71.64,145.83,2026-08-05,45,-14.5,-6.6,104.48157,strong_buy,17.776674,12.7
-TPL,Texas Pacific Land Corporation,Energy,355.11,24.49,2026-08-05,45,-1.1,-10.9,445.0,none,48.778843,21.2
-CPAY,"Corpay, Inc.",Technology,345.28,22.57,2026-08-05,45,9.2,12.9,395.14285,none,20.663076,17.4
-CF,"CF Industries Holdings, Inc.",Basic Materials,102.93,15.81,2026-08-05,45,4.8,-12.9,126.10526,hold,9.272973,13.2
-CRL,Charles River Laboratories Inte,Healthcare,185.0,8.91,2026-08-05,45,25.5,1.8,215.33333,buy,,17.2
-FOXA,Fox Corporation,Communication Services,52.23,21.93,2026-08-05,45,-4.6,-16.7,71.4,buy,13.744737,15.2
-FOX,Fox Corporation,Communication Services,46.95,19.71,2026-08-05,45,-6.5,-16.9,,none,12.355264,23.4
-EMR,Emerson Electric Company,Industrials,150.66,84.38,2026-08-05,45,19.3,7.2,163.46759,buy,34.875,13.0
-DIS,Walt Disney Company (The),Communication Services,103.89,180.41,2026-08-05,45,-10.7,-4.4,129.66553,strong_buy,16.6224,9.9
-GPN,Global Payments Inc.,Industrials,66.88,18.29,2026-08-05,45,-11.6,-4.3,94.52,buy,24.588234,15.0
-ABNB,"Airbnb, Inc.",Consumer Cyclical,142.41,84.52,2026-08-05,45,8.1,1.4,156.47298,buy,35.25,12.2
-COR,"Cencora, Inc.",Healthcare,271.83,52.89,2026-08-05,45,-6.7,6.6,350.58334,buy,20.829884,13.9
-ATO,Atmos Energy Corporation,Utilities,170.11,28.39,2026-08-05,45,13.3,-5.9,186.18182,hold,20.97534,8.6
-MCK,McKesson Corporation,Healthcare,750.63,87.88,2026-08-05,45,4.5,-0.4,941.4,strong_buy,19.568039,9.8
-OXY,Occidental Petroleum Corporatio,Energy,51.82,51.54,2026-08-05,45,15.9,-3.5,65.5,hold,70.02702,11.0
-NI,NiSource Inc,Utilities,47.26,22.66,2026-08-05,45,22.8,0.5,51.35714,buy,23.512438,11.5
-ZBH,"Zimmer Biomet Holdings, Inc.",Healthcare,87.97,17.02,2026-08-06,46,-2.6,5.5,98.7,hold,22.790157,11.4
-KVUE,Kenvue Inc.,Consumer Defensive,18.12,34.79,2026-08-06,46,-11.3,3.5,19.50027,none,21.57143,6.1
-WYNN,"Wynn Resorts, Limited",Consumer Cyclical,105.53,10.95,2026-08-06,46,20.4,-1.0,135.88889,strong_buy,30.237822,12.7
-XYL,Xylem Inc.,Industrials,111.42,26.48,2026-08-06,46,-9.3,-3.3,150.64706,none,27.716417,11.9
-SOLV,Solventum Corporation,Healthcare,75.43,13.06,2026-08-06,46,2.5,5.3,82.15385,buy,9.232558,13.9
-LYV,"Live Nation Entertainment, Inc.",Communication Services,171.24,39.85,2026-08-06,46,15.0,3.3,185.43478,buy,,11.0
-LNT,Alliant Energy Corporation,Utilities,73.0,18.85,2026-08-06,46,24.4,1.8,79.125,buy,22.955975,9.9
-MLM,"Martin Marietta Materials, Inc.",Basic Materials,609.12,36.58,2026-08-06,46,13.8,1.6,683.087,buy,38.165413,9.9
-MCD,McDonald's Corporation,Consumer Cyclical,278.61,197.95,2026-08-06,46,-0.7,-1.1,331.2903,buy,22.987623,7.2
-EVRG,"Evergy, Inc.",Utilities,82.5,19.02,2026-08-06,46,27.2,0.6,90.45833,buy,21.94149,8.2
-ED,"Consolidated Edison, Inc.",Utilities,106.36,39.2,2026-08-06,46,8.8,0.8,109.75,hold,17.935919,6.3
-EOG,"EOG Resources, Inc.",Energy,129.98,69.23,2026-08-06,46,7.4,-0.7,159.82143,buy,12.793307,12.0
-GILD,"Gilead Sciences, Inc.",Healthcare,123.76,153.66,2026-08-06,46,17.0,-7.1,157.57143,buy,16.838097,9.6
-AFL,AFLAC Incorporated,Financial Services,115.47,58.77,2026-08-06,46,14.2,2.2,112.42857,hold,13.196571,6.4
-AIG,"American International Group, I",Financial Services,74.02,39.25,2026-08-06,46,-11.0,-2.5,87.8,buy,13.03169,7.6
-BDX,"Becton, Dickinson and Company",Healthcare,143.98,39.67,2026-08-06,46,11.4,-5.4,180.6923,buy,25.1274,11.2
-COP,ConocoPhillips,Energy,107.74,131.26,2026-08-06,46,17.6,-5.5,142.76923,buy,18.261017,10.0
-NRG,"NRG Energy, Inc.",Utilities,135.06,28.5,2026-08-06,46,-10.1,-4.8,198.70589,buy,150.06667,18.9
-SRE,DBA Sempra,Utilities,90.69,59.28,2026-08-06,46,26.2,-1.0,103.5,buy,30.84694,7.9
-VST,Vistra Corp.,Utilities,163.75,55.21,2026-08-06,46,-11.2,6.4,223.0,strong_buy,27.382942,16.4
-PNW,Pinnacle West Capital Corporati,Utilities,102.32,12.4,2026-08-06,46,20.1,2.8,105.07143,none,19.089552,10.8
-XYZ,"Block, Inc.",Technology,74.78,44.51,2026-08-10,50,17.6,6.6,90.404,buy,58.421875,17.0
-TTWO,"Take-Two Interactive Software, ",Communication Services,239.28,44.43,2026-08-10,50,0.4,7.1,279.45,strong_buy,,15.0
-CEG,Constellation Energy Corporatio,Utilities,274.06,97.87,2026-08-10,50,-9.6,-11.8,360.0038,buy,23.810598,15.2
-BBAI,"BigBear.ai, Inc.",Technology,3.92,1.88,2026-08-10,50,-2.0,-6.0,5.33333,none,,37.9
-MET,"MetLife, Inc.",Financial Services,85.58,55.07,2026-08-10,50,11.3,9.4,92.0,buy,16.553192,8.5
-AMCR,Amcor plc,Consumer Cyclical,41.08,18.99,2026-08-13,53,-5.7,4.6,48.21455,buy,33.129032,16.0
-HD,"Home Depot, Inc. (The)",Consumer Cyclical,334.28,333.32,2026-08-18,58,-1.8,4.4,370.18182,buy,23.758352,9.1
-MDT,Medtronic plc.,Healthcare,79.34,101.56,2026-08-18,58,-5.2,1.8,98.0,buy,21.270777,8.3
-LOW,"Lowe's Companies, Inc.",Consumer Cyclical,222.2,124.59,2026-08-19,59,6.5,-3.8,263.72726,none,18.798647,12.3
-EL,"Estee Lauder Companies, Inc. (T",Consumer Defensive,84.81,30.68,2026-08-19,59,14.4,-0.2,95.12,buy,,18.1
-DE,Deere & Company,Industrials,589.24,159.06,2026-08-20,60,14.5,1.5,644.20825,buy,33.328053,13.1
-WMT,Walmart Inc.,Consumer Defensive,117.18,932.53,2026-08-20,60,22.9,-9.8,138.65,strong_buy,41.260563,8.9
-A,"Agilent Technologies, Inc.",Healthcare,127.06,35.89,2026-08-26,66,10.9,7.1,160.35294,buy,25.514055,13.7
-BF-B,Brown Forman Inc,Consumer Defensive,26.64,12.22,2026-08-27,67,7.3,-1.9,27.775,hold,17.411764,12.8
-S,"SentinelOne, Inc.",Technology,15.02,5.15,2026-08-27,67,-13.5,-5.7,19.15625,buy,,21.5
-DG,Dollar General Corporation,Consumer Defensive,113.45,25.03,2026-08-27,67,3.8,-2.6,131.24138,buy,16.046675,15.6
-ULTA,"Ulta Beauty, Inc.",Consumer Cyclical,456.13,19.61,2026-08-27,67,-3.7,-13.4,627.25,buy,17.096327,15.0
-SJM,The J.M. Smucker Company,Consumer Defensive,110.86,11.82,2026-08-27,67,19.2,12.7,121.58824,buy,,10.8
-COO,"The Cooper Companies, Inc.",Healthcare,65.91,12.85,2026-09-03,74,-5.1,7.9,80.57143,buy,55.855938,20.8
-SNPS,"Synopsys, Inc.",Technology,455.51,87.22,2026-09-08,79,-3.2,-9.8,559.5771,buy,104.2357,19.1
-ORCL,Oracle Corporation,Technology,184.29,530.03,2026-09-09,80,-9.3,-5.3,252.6405,buy,31.664946,22.9
-LEN,Lennar Corporation,Consumer Cyclical,89.73,22.1,2026-09-17,88,-14.1,2.3,88.53846,hold,14.064263,15.5
-COST,Costco Wholesale Corporation,Consumer Defensive,951.45,421.95,2026-09-24,95,-2.4,-6.0,1082.9393,buy,47.835598,10.3
+BKR,Baker Hughes Company,Energy,48.82,48.48,2027-01-25,31,8.9,5.3,68.34783,strong_buy,16.892733,13.9
+BRO,"Brown & Brown, Inc.",Financial Services,74.2,24.61,2027-01-25,31,-6.0,-5.4,76.52941,hold,23.48101,11.6
+WRB,W.R. Berkley Corporation,Financial Services,74.86,27.81,2027-01-25,31,9.7,-4.2,70.88235,hold,15.56341,10.6
+BXP,"BXP, Inc.",Real Estate,63.85,11.53,2027-01-26,32,-2.0,-0.3,71.8,buy,19.116766,12.1
+HAL,Halliburton Company,Energy,31.01,25.65,2027-01-26,32,11.8,-1.4,43.04,buy,13.029411,8.6
+HCA,"HCA Healthcare, Inc.",Healthcare,515.47,107.68,2027-01-26,32,11.2,5.2,489.13635,buy,17.096848,10.5
+IBKR,"Interactive Brokers Group, Inc.",Financial Services,82.87,141.2,2027-01-26,32,29.5,11.1,101.225,buy,31.629774,9.9
+IVZ,Invesco Ltd,Financial Services,28.3,12.44,2027-01-26,32,11.0,0.7,35.06667,buy,,15.5
+JNJ,Johnson & Johnson,Healthcare,257.76,620.51,2027-01-26,32,27.2,-5.9,285.75635,buy,39.113808,5.9
+MSCI,MSCI Inc.,Financial Services,654.05,46.76,2027-01-26,32,15.6,3.3,703.05554,strong_buy,34.333336,8.8
+NOC,Northrop Grumman Corporation,Industrials,582.24,82.72,2027-01-26,32,3.8,5.2,632.92,buy,18.378788,9.0
+PKG,Packaging Corporation of Americ,Consumer Cyclical,232.89,20.75,2027-01-26,32,15.1,-5.7,277.7,buy,28.7164,11.8
+PPG,"PPG Industries, Inc.",Basic Materials,116.98,25.84,2027-01-26,32,17.0,-6.1,131.31818,buy,16.429775,9.4
+RCL,Royal Caribbean Cruises Ltd.,Consumer Cyclical,309.44,82.77,2027-01-26,32,13.3,-1.0,359.0,buy,18.31006,9.7
+ROP,"Roper Technologies, Inc.",Technology,452.13,44.78,2027-01-26,32,2.6,-6.4,471.8207,buy,17.891966,9.3
+RTX,RTX Corporation,Industrials,211.38,285.24,2027-01-26,32,16.9,7.7,227.83333,buy,34.37073,6.9
+SHW,Sherwin-Williams Company (The),Basic Materials,346.83,83.79,2027-01-26,32,8.0,-3.9,377.125,buy,31.907084,10.6
+UAL,"United Airlines Holdings, Inc.",Industrials,108.29,35.18,2027-01-26,32,-3.2,3.6,151.8261,strong_buy,9.916667,11.6
+UNP,Union Pacific Corporation,Industrials,290.1,172.39,2027-01-26,32,27.9,-2.3,332.75,buy,22.628706,7.3
+UPS,"United Parcel Service, Inc.",Industrials,115.13,98.03,2027-01-26,32,23.4,3.3,115.92308,buy,22.183044,8.0
+V,Visa Inc.,Financial Services,447.41,834.11,2027-01-26,32,28.6,5.4,462.65683,strong_buy,36.315746,5.8
+ADP,"Automatic Data Processing, Inc.",Technology,317.59,125.37,2027-01-27,33,27.0,0.9,314.0588,hold,28.155142,8.3
+APH,Amphenol Corporation,Technology,78.47,193.76,2027-01-27,33,16.9,7.6,109.68421,strong_buy,34.117393,11.8
+CHRW,"C.H. Robinson Worldwide, Inc.",Industrials,147.33,17.09,2027-01-27,33,-6.9,2.2,179.21739,buy,26.450628,13.5
+DHR,Danaher Corporation,Healthcare,239.49,168.49,2027-01-27,33,5.4,5.5,263.56522,strong_buy,39.650665,9.8
+GD,General Dynamics Corporation,Industrials,381.32,103.04,2027-01-27,33,15.3,5.8,413.23544,buy,22.44379,7.2
+GEV,GE Vernova Inc.,Industrials,813.74,215.38,2027-01-27,33,24.8,13.8,1097.464,buy,21.363611,12.3
+GLW,Corning Incorporated,Technology,107.11,92.26,2027-01-27,33,23.3,6.9,169.94444,strong_buy,43.364372,14.4
+GM,General Motors Company,Consumer Cyclical,91.67,77.33,2027-01-27,33,13.7,9.4,103.33333,buy,20.05908,9.6
+KMI,"Kinder Morgan, Inc.",Energy,34.06,75.88,2027-01-27,33,28.6,7.5,37.45455,buy,21.024693,9.1
+LRCX,Lam Research Corporation,Technology,179.05,223.66,2027-01-27,33,5.1,-3.1,327.23334,strong_buy,28.330696,16.6
+LUV,Southwest Airlines Company,Industrials,43.65,21.37,2027-01-27,33,7.5,-4.6,50.80417,buy,21.71642,10.3
+MSFT,Microsoft Corporation,Technology,466.63,3465.29,2027-01-27,33,-2.7,-4.8,635.32465,strong_buy,24.34168,9.2
+NEE,"NextEra Energy, Inc.",Utilities,83.95,176.07,2027-01-27,33,7.6,-1.0,95.04737,buy,15.126125,5.5
+PGR,Progressive Corporation (The),Financial Services,230.46,133.04,2027-01-27,33,7.8,-3.5,233.66667,hold,11.610076,8.3
+RJF,"Raymond James Financial, Inc.",Financial Services,154.88,29.6,2027-01-27,33,-2.2,-4.9,180.07143,buy,13.004199,7.8
+SBUX,Starbucks Corporation,Consumer Cyclical,106.66,121.6,2027-01-27,33,29.7,-1.0,111.48387,buy,48.262444,7.4
+T,AT&T Inc.,Communication Services,24.44,164.64,2027-01-27,33,3.1,6.4,27.5,buy,13.069519,6.5
+TER,"Teradyne, Inc.",Technology,220.35,34.4,2027-01-27,33,14.0,3.9,376.8125,buy,25.327587,17.7
+TSLA,"Tesla, Inc.",Consumer Cyclical,393.52,1555.49,2027-01-27,33,-12.5,3.5,407.37326,buy,432.43954,10.6
+TXT,Textron Inc.,Industrials,82.41,13.96,2027-01-27,33,-5.4,1.9,100.86667,buy,14.821943,10.5
+AAPL,Apple Inc.,Technology,345.67,5023.34,2027-01-28,34,27.6,-2.8,350.33212,buy,38.49332,5.7
+ABT,Abbott Laboratories,Healthcare,108.03,187.1,2027-01-28,34,-11.6,0.0,119.34852,buy,40.3097,8.5
+AJG,Arthur J. Gallagher & Co.,Financial Services,286.67,73.51,2027-01-28,34,12.0,-1.7,304.05264,buy,43.766415,12.8
+AMP,"Ameriprise Financial, Inc.",Financial Services,484.98,42.1,2027-01-28,34,0.2,-4.0,536.1818,hold,10.837543,10.6
+AOS,A.O. Smith Corporation,Industrials,61.64,8.28,2027-01-28,34,-5.7,-8.4,66.7,hold,17.027624,13.5
+CMCSA,Comcast Corporation,Communication Services,27.36,97.16,2027-01-28,34,2.9,6.3,29.45455,buy,8.658228,8.6
+DOV,Dover Corporation,Industrials,196.19,26.09,2027-01-28,34,1.5,-4.2,233.4,buy,22.89265,8.6
+DOW,Dow Inc.,Basic Materials,26.06,18.86,2027-01-28,34,16.6,-11.1,32.77778,hold,,9.3
+ELV,"Elevance Health, Inc.",Healthcare,387.53,83.73,2027-01-28,34,12.7,-0.1,482.38095,none,16.455627,10.8
+HIG,"The Hartford Insurance Group, I",Financial Services,129.28,34.57,2027-01-28,34,-4.5,-7.1,144.2381,buy,8.65328,8.7
+HON,Honeywell International Inc.,Industrials,234.48,74.41,2027-01-28,34,16.5,4.2,255.3913,buy,11.625186,9.6
+KLAC,KLA Corporation,Technology,138.6,180.59,2027-01-28,34,14.7,3.3,206.8077,buy,34.736843,14.9
+LHX,"L3Harris Technologies, Inc.",Industrials,274.75,51.16,2027-01-28,34,-4.8,5.4,323.2381,buy,25.581938,8.7
+MA,Mastercard Incorporated,Financial Services,685.49,597.18,2027-01-28,34,20.8,3.9,734.78375,strong_buy,35.870747,5.4
+MRSH,Marsh,Financial Services,214.29,101.9,2027-01-28,34,18.0,-1.1,217.09525,buy,25.419928,9.4
+NDAQ,"Nasdaq, Inc.",Financial Services,115.11,63.88,2027-01-28,34,20.0,7.8,122.25,buy,31.450819,9.9
+NSC,Norfolk Southern Corporation,Industrials,332.45,74.67,2027-01-28,34,17.1,1.8,356.44443,hold,27.866722,9.6
+PH,Parker-Hannifin Corporation,Industrials,955.7,120.51,2027-01-28,34,9.6,6.4,1139.8916,buy,32.830643,9.9
+PHM,"PulteGroup, Inc.",Consumer Cyclical,113.93,20.97,2027-01-28,34,-2.0,-15.3,135.0,buy,12.172009,13.7
+RMD,ResMed Inc.,Healthcare,243.21,34.21,2027-01-28,34,2.1,-1.0,264.8053,buy,22.150274,14.2
+SYK,Stryker Corporation,Healthcare,298.98,113.82,2027-01-28,34,-14.2,-10.2,339.86447,buy,31.840256,11.6
+TMO,Thermo Fisher Scientific Inc,Healthcare,728.27,269.84,2027-01-28,34,26.1,6.3,766.0064,strong_buy,38.41087,10.1
+TMUS,"T-Mobile US, Inc.",Communication Services,172.89,183.14,2027-01-28,34,-12.9,4.0,222.625,buy,16.67213,9.0
+TT,Trane Technologies plc,Industrials,397.33,86.97,2027-01-28,34,3.1,-1.3,499.12262,buy,27.611534,10.4
+AON,Aon plc,Financial Services,328.8,69.76,2027-01-29,35,-6.1,-5.4,367.8421,buy,17.996716,8.5
+APD,"Air Products and Chemicals, Inc",Basic Materials,296.16,65.95,2027-01-29,35,23.1,-5.8,344.86365,buy,123.91631,9.2
+CL,Colgate-Palmolive Company,Consumer Defensive,96.31,76.56,2027-01-29,35,24.8,-3.4,102.35,buy,37.47471,7.2
+LYB,LyondellBasell Industries NV,Basic Materials,47.13,15.23,2027-01-29,35,13.8,-16.3,65.44444,hold,11.411622,15.0
+DIS,Walt Disney Company (The),Communication Services,136.27,232.75,2027-02-01,38,21.6,9.3,139.89531,buy,24.204264,8.8
+IDXX,"IDEXX Laboratories, Inc.",Healthcare,732.14,57.68,2027-02-01,38,8.2,3.2,724.6667,buy,49.33558,14.8
+NXPI,NXP Semiconductors N.V.,Technology,267.52,67.43,2027-02-01,38,25.4,10.5,301.2069,buy,21.047993,17.8
+SPG,"Simon Property Group, Inc.",Real Estate,223.62,84.65,2027-02-01,38,26.1,-3.5,243.55263,buy,16.145847,8.7
+ADM,Archer-Daniels-Midland Company,Consumer Defensive,61.89,29.45,2027-02-02,39,10.7,-7.2,76.2,hold,12.087891,9.3
+AMCR,Amcor plc,Consumer Cyclical,41.39,19.12,2027-02-02,39,5.3,-8.9,49.2325,buy,17.763948,12.0
+AME,"AMETEK, Inc.",Industrials,241.45,55.37,2027-02-02,39,18.3,6.3,284.4,buy,34.64132,10.9
+BALL,Ball Corporation,Consumer Cyclical,64.78,16.86,2027-02-02,39,23.9,-3.3,74.07692,buy,32.228855,10.7
+BMY,Bristol-Myers Squibb Company,Healthcare,56.53,115.55,2027-02-02,39,9.5,-8.2,64.125,buy,12.534368,9.5
+BR,"Broadridge Financial Solutions,",Technology,198.3,22.43,2027-02-02,39,-9.0,6.6,213.7,buy,21.960135,11.1
+CAT,"Caterpillar, Inc.",Industrials,588.78,269.42,2027-02-02,39,3.7,8.3,774.7604,buy,23.107536,12.7
+CB,Chubb Limited,Financial Services,362.98,138.69,2027-02-02,39,17.7,-4.3,378.0435,hold,12.722748,6.5
+CLX,Clorox Company (The),Consumer Defensive,105.84,12.82,2027-02-02,39,10.3,-4.6,107.5,hold,18.967741,12.5
+CMG,"Chipotle Mexican Grill, Inc.",Consumer Cyclical,37.17,47.02,2027-02-02,39,0.5,-0.6,41.3125,buy,33.486485,12.7
+EMR,Emerson Electric Company,Industrials,164.39,90.26,2027-02-02,39,25.7,4.6,182.25851,buy,34.463314,11.5
+ETN,"Eaton Corporation, PLC",Industrials,335.28,130.26,2027-02-02,39,6.5,5.5,436.46155,buy,33.494503,15.7
+HUBB,Hubbell Inc,Industrials,444.82,23.5,2027-02-02,39,1.4,4.1,521.53845,buy,26.089151,16.3
+ITW,Illinois Tool Works Inc.,Industrials,281.11,79.89,2027-02-02,39,16.3,-1.4,287.835,hold,25.076715,8.8
+J,Jacobs Solutions Inc.,Industrials,147.57,17.12,2027-02-02,39,12.6,1.7,173.4,buy,43.78932,13.3
+JKHY,"Jack Henry & Associates, Inc.",Technology,158.8,11.06,2027-02-02,39,-11.6,-12.5,198.84212,buy,21.813187,11.3
+KMB,Kimberly-Clark Corporation,Consumer Defensive,103.35,63.42,2027-02-02,39,7.6,-4.5,118.05882,buy,19.723284,9.7
+MDLZ,"Mondelez International, Inc.",Consumer Defensive,63.89,80.87,2027-02-02,39,21.8,-5.8,71.6087,buy,20.154573,8.7
+PCAR,PACCAR Inc.,Industrials,107.53,56.62,2027-02-02,39,1.1,1.4,125.91375,buy,20.520992,9.2
+PFE,"Pfizer, Inc.",Healthcare,26.71,152.24,2027-02-02,39,14.5,-6.1,29.68269,buy,38.157143,7.3
+PRU,"Prudential Financial, Inc.",Financial Services,111.3,38.18,2027-02-02,39,3.7,-7.4,114.6875,hold,10.136613,9.6
+PYPL,"PayPal Holdings, Inc.",Financial Services,57.17,47.49,2027-02-02,39,-1.0,-0.9,56.96286,hold,10.685981,11.4
+SWKS,"Skyworks Solutions, Inc.",Technology,78.44,18.42,2027-02-02,39,26.3,-4.4,79.94444,hold,69.41593,16.8
+SYY,Sysco Holdings Corporation,Consumer Defensive,78.58,38.68,2027-02-02,39,9.7,-3.9,91.53846,buy,20.898937,8.1
+TDG,Transdigm Group Incorporated,Industrials,1298.29,70.87,2027-02-02,39,-2.4,12.8,1460.7618,buy,36.561253,8.9
+VLTO,Veralto Corp,Industrials,117.65,28.61,2027-02-02,39,18.4,-2.1,126.53333,buy,29.049381,11.5
+WEC,"WEC Energy Group, Inc.",Utilities,117.86,38.78,2027-02-02,39,15.6,-1.0,122.27778,buy,21.42909,8.4
+AFL,AFLAC Incorporated,Financial Services,116.3,57.52,2027-02-03,40,7.6,-8.8,120.6,hold,16.978104,7.1
+ALGN,"Align Technology, Inc.",Healthcare,147.23,10.38,2027-02-03,40,-5.7,-11.0,184.7857,buy,21.462097,16.3
+ALL,Allstate Corporation (The),Financial Services,264.27,65.39,2027-02-03,40,29.3,-2.2,278.72726,buy,5.993876,10.3
+ATO,Atmos Energy Corporation,Utilities,166.95,28.42,2027-02-03,40,2.0,-3.6,183.18182,hold,19.66431,7.6
+AVY,Avery Dennison Corporation,Consumer Cyclical,176.04,13.29,2027-02-03,40,-1.0,-7.6,202.8,buy,19.051949,21.3
+BG,Bunge Limited,Consumer Defensive,87.81,16.87,2027-02-03,40,1.1,-0.4,137.55556,buy,15.087628,15.4
+CCI,Crown Castle Inc.,Real Estate,91.89,39.1,2027-02-03,40,8.8,11.3,94.83636,buy,36.903614,15.9
+CME,CME Group Inc.,Financial Services,321.96,115.24,2027-02-03,40,22.4,3.7,323.3125,buy,26.390163,7.4
+COR,"Cencora, Inc.",Healthcare,363.28,69.16,2027-02-03,40,8.4,2.6,392.08334,buy,20.23844,9.3
+EG,"Everest Group, Ltd.",Financial Services,403.25,14.94,2027-02-03,40,21.5,-6.6,440.6875,buy,8.473419,8.4
+EL,"Estee Lauder Companies, Inc. (T",Consumer Defensive,104.07,37.71,2027-02-03,40,0.7,-4.8,117.74138,buy,104.07,15.4
+ESS,"Essex Property Trust, Inc.",Real Estate,282.1,19.47,2027-02-03,40,12.1,1.0,295.94,hold,52.337666,10.6
+FTV,Fortive Corporation,Technology,65.05,19.36,2027-02-03,40,18.3,-1.5,67.92857,hold,30.829388,9.4
+GEHC,GE HealthCare Technologies Inc.,Healthcare,79.63,36.0,2027-02-03,40,-2.7,-4.4,90.0187,buy,16.835094,11.7
+GL,Globe Life Inc.,Financial Services,142.88,10.78,2027-02-03,40,3.0,-8.2,184.0,buy,9.550802,8.9
+GOOG,Alphabet Inc.,Communication Services,289.2,3555.42,2027-02-03,40,-7.6,6.8,389.2,strong_buy,15.101829,11.8
+GOOGL,Alphabet Inc.,Communication Services,292.91,3601.04,2027-02-03,40,-6.2,7.3,391.76465,strong_buy,15.295562,12.0
+JCI,Johnson Controls International ,Industrials,142.37,85.45,2027-02-03,40,20.3,4.6,168.5238,buy,30.163136,13.4
+LLY,Eli Lilly and Company,Healthcare,1349.81,1202.34,2027-02-03,40,26.4,-3.0,1531.4257,buy,43.81078,10.9
+MAA,Mid-America Apartment Communiti,Real Estate,123.54,14.69,2027-02-03,40,-6.7,5.1,129.36,hold,37.436363,9.1
+ODFL,"Old Dominion Freight Line, Inc.",Industrials,172.2,35.48,2027-02-03,40,10.5,-1.3,212.19048,buy,30.915617,16.0
+QCOM,QUALCOMM Incorporated,Technology,164.86,176.4,2027-02-03,40,-1.6,-1.7,188.86208,hold,12.981103,15.5
+STE,STERIS plc (Ireland),Healthcare,252.4,24.51,2027-02-03,40,0.7,-3.4,281.42856,buy,29.940685,12.8
+TROW,"T. Rowe Price Group, Inc.",Financial Services,95.12,20.29,2027-02-03,40,-2.0,-6.8,100.92857,hold,9.62753,10.9
+VTR,"Ventas, Inc.",Real Estate,93.13,49.25,2027-02-03,40,22.6,6.6,100.36364,buy,179.09616,10.7
+VYLR,Vylor Inc.,Financial Services,67.68,45.16,2027-02-03,40,-0.7,-2.4,84.9375,none,338.4,14.8
+WM,"Waste Management, Inc.",Industrials,241.52,96.04,2027-02-03,40,11.8,-2.0,261.8846,buy,31.69554,8.2
+YUM,"Yum! Brands, Inc.",Consumer Cyclical,167.88,45.04,2027-02-03,40,13.1,0.9,176.35217,buy,13.334393,9.1
+AMZN,"Amazon.com, Inc.",Consumer Cyclical,274.21,2965.07,2027-02-04,41,18.8,12.2,327.2036,strong_buy,22.16734,11.1
+ARES,Ares Management Corporation,Financial Services,132.31,43.92,2027-02-04,41,-14.4,-0.1,149.19048,buy,108.45081,12.4
+BILL,"BILL Holdings, Inc.",Technology,61.71,5.31,2027-02-04,41,13.1,0.3,63.90385,hold,118.67308,1.7
+CARR,Carrier Global Corporation,Industrials,50.98,41.71,2027-02-04,41,-2.0,-5.4,63.87478,buy,,13.4
+CI,The Cigna Group,Healthcare,264.71,69.75,2027-02-04,41,-1.6,-1.9,342.2416,buy,11.671516,11.5
+CMI,Cummins Inc.,Industrials,456.52,62.54,2027-02-04,41,-9.2,8.5,592.205,buy,19.045473,12.9
+CMS,CMS Energy Corporation,Utilities,70.95,22.25,2027-02-04,41,4.7,-0.9,74.96154,buy,25.339285,6.7
+CPT,Camden Property Trust,Real Estate,101.76,10.18,2027-02-04,41,-3.6,3.7,108.42045,hold,9.510281,6.8
+FOX,Fox Corporation,Communication Services,66.17,27.91,2027-02-04,41,3.0,14.1,,none,14.078724,
+FOXA,Fox Corporation,Communication Services,74.13,42.1,2027-02-04,41,2.4,14.7,81.47571,buy,15.772341,13.2
+GEN,Gen Digital Inc.,Technology,32.82,19.47,2027-02-04,41,23.0,8.8,33.075,buy,16.659899,17.9
+HII,"Huntington Ingalls Industries, ",Industrials,322.18,12.7,2027-02-04,41,-3.7,8.1,359.0,buy,17.34949,14.3
+HSY,The Hershey Company,Consumer Defensive,174.74,35.12,2027-02-04,41,-1.0,-4.3,181.59091,hold,19.766968,9.2
+ICE,Intercontinental Exchange Inc.,Financial Services,181.88,101.65,2027-02-04,41,13.8,2.6,201.86667,buy,24.779291,9.3
+LIN,Linde plc,Basic Materials,508.25,233.33,2027-02-04,41,20.7,-2.8,558.7185,buy,33.74834,8.1
+MGM,MGM Resorts International,Consumer Cyclical,33.26,8.42,2027-02-04,41,-8.9,-4.0,36.94737,buy,12.792308,11.6
+MTD,"Mettler-Toledo International, I",Healthcare,1692.52,33.66,2027-02-04,41,21.4,1.7,1785.3572,buy,36.98689,14.1
+NWS,News Corporation,Communication Services,30.42,16.29,2027-02-04,41,3.4,5.1,,none,27.160715,
+NWSA,News Corporation,Communication Services,26.87,14.39,2027-02-04,41,3.6,3.0,36.36667,none,23.991072,
+PCTY,Paylocity Holding Corporation,Technology,179.18,9.31,2027-02-04,41,17.5,-0.1,198.45,strong_buy,34.7932,12.3
+PM,Philip Morris International Inc,Consumer Defensive,184.37,287.37,2027-02-04,41,19.0,0.9,212.5,buy,26.915329,8.7
+POWI,"Power Integrations, Inc.",Technology,44.91,2.51,2027-02-04,41,28.4,9.0,58.5,none,56.8481,36.5
+REG,Regency Centers Corporation,Real Estate,73.57,13.75,2027-02-04,41,10.9,-1.5,84.16667,buy,26.369175,
+RL,Ralph Lauren Corporation,Consumer Cyclical,380.82,22.51,2027-02-04,41,8.9,-4.7,448.52942,buy,22.038195,15.3
+ROK,"Rockwell Automation, Inc.",Industrials,404.33,44.38,2027-02-04,41,5.3,5.0,441.4,buy,32.24322,11.3
+SNA,Snap-On Incorporated,Industrials,352.31,18.17,2027-02-04,41,5.0,-2.3,399.1111,none,18.150953,8.6
+TPR,"Tapestry, Inc.",Consumer Cyclical,129.87,25.52,2027-02-04,41,3.0,0.6,164.0,buy,16.6928,14.1
+WTW,Willis Towers Watson Public Lim,Financial Services,355.69,32.8,2027-02-04,41,9.4,0.9,387.78946,buy,21.84828,17.4
+XEL,Xcel Energy Inc.,Utilities,80.22,51.49,2027-02-04,41,11.1,-1.1,90.9,strong_buy,18.6993,8.7
+ACGL,Arch Capital Group Ltd.,Financial Services,103.32,33.63,2027-02-08,45,7.7,-6.3,114.63158,buy,8.448079,8.5
+CINF,Cincinnati Financial Corporatio,Financial Services,180.55,27.72,2027-02-08,45,13.0,-5.6,192.83333,none,10.527698,12.1
+L,Loews Corporation,Financial Services,106.36,21.51,2027-02-08,45,1.2,-4.3,,none,14.710927,7.1
+ON,ON Semiconductor Corporation,Technology,68.99,26.86,2027-02-08,45,27.4,10.4,93.48,buy,40.345028,18.2
+PFG,Principal Financial Group Inc,Financial Services,99.48,21.13,2027-02-08,45,16.5,-8.1,108.61538,hold,11.077952,12.4
+TSN,"Tyson Foods, Inc.",Consumer Defensive,63.68,21.99,2027-02-08,45,12.4,1.1,69.17692,buy,49.75,10.5
+AIZ,"Assurant, Inc.",Financial Services,305.41,14.99,2027-02-09,46,28.5,-6.0,357.83334,strong_buy,14.406132,8.9
+ALAB,"Astera Labs, Inc.",Technology,207.05,36.19,2027-02-09,46,24.5,8.8,326.30112,buy,81.837944,26.4
+AOSL,Alpha and Omega Semiconductor L,Technology,24.45,0.74,2027-02-09,46,23.4,7.9,29.2,buy,,33.7
+CVS,CVS Health Corporation,Healthcare,80.43,102.91,2027-02-09,46,4.5,-0.8,109.19077,strong_buy,9.341464,10.6
+DD,"DuPont de Nemours, Inc.",Basic Materials,151.87,20.13,2027-02-09,46,28.0,-0.8,176.0,buy,52.189,9.2
+DUK,Duke Energy Corporation (Holdin,Utilities,129.14,100.69,2027-02-09,46,14.0,-2.1,135.5,buy,18.743107,6.7
+ECL,Ecolab Inc.,Basic Materials,306.82,86.05,2027-02-09,46,18.1,-0.4,347.33334,strong_buy,41.74422,10.1
+EW,Edwards Lifesciences Corporatio,Healthcare,106.12,61.02,2027-02-09,46,24.5,-0.2,118.80036,strong_buy,61.697674,9.1
+INCY,Incyte Corporation,Healthcare,114.94,23.43,2027-02-09,46,16.4,-6.1,135.16,buy,58.642857,12.8
+MAS,Masco Corporation,Industrials,77.62,14.96,2027-02-09,46,24.4,-10.7,83.0,hold,16.83731,16.1
+PTC,PTC Inc.,Technology,196.94,21.47,2027-02-09,46,13.0,0.5,201.7143,hold,22.053751,2.9
+SPGI,S&P Global Inc.,Financial Services,470.15,136.3,2027-02-09,46,-4.0,2.0,533.0952,strong_buy,28.085424,8.3
+WMB,"Williams Companies, Inc. (The)",Energy,74.81,93.53,2027-02-09,46,28.1,13.4,87.33333,strong_buy,29.452755,8.5
+AEE,Ameren Corporation,Utilities,109.73,30.39,2027-02-10,47,12.9,-3.8,119.98333,buy,19.083479,7.5
+AIG,"American International Group, I",Financial Services,77.43,40.14,2027-02-10,47,-7.1,-5.2,88.21429,buy,12.631321,7.4
+F,Ford Motor Company,Consumer Cyclical,12.75,50.91,2027-02-10,47,1.8,4.8,15.01632,buy,,13.5
+HLT,Hilton Worldwide Holdings Inc.,Consumer Cyclical,357.28,79.5,2027-02-10,47,24.6,-2.4,379.7037,buy,48.215927,9.7
+IFF,International Flavors & Fragran,Basic Materials,78.81,19.73,2027-02-10,47,19.4,-8.0,98.41176,buy,225.17143,9.5
+KHC,The Kraft Heinz Company,Consumer Defensive,24.57,29.09,2027-02-10,47,8.3,-5.8,25.16667,hold,,11.2
+MET,"MetLife, Inc.",Financial Services,92.18,57.93,2027-02-10,47,19.9,-7.6,110.64706,buy,11.986996,8.5
+MLM,"Martin Marietta Materials, Inc.",Basic Materials,566.03,40.26,2027-02-10,47,-8.6,5.7,630.625,buy,42.241047,13.6
+NI,NiSource Inc,Utilities,43.65,20.94,2027-02-10,47,7.3,-3.2,48.59375,buy,22.384615,
+ORLY,"O'Reilly Automotive, Inc.",Consumer Cyclical,89.67,71.92,2027-02-10,47,-1.7,-7.3,106.40741,buy,27.506134,8.4
+PEP,"Pepsico, Inc.",Consumer Defensive,141.93,193.41,2027-02-10,47,3.0,-0.3,141.54546,hold,17.852829,7.4
+SW,Smurfit WestRock plc,Consumer Cyclical,39.17,20.55,2027-02-10,47,5.4,-6.0,53.16875,strong_buy,43.52222,17.7
+TSEM,Tower Semiconductor Ltd.,Technology,133.07,15.11,2027-02-10,47,13.3,9.3,262.2,strong_buy,42.787785,31.7
+TYL,"Tyler Technologies, Inc.",Technology,409.25,16.27,2027-02-10,47,-9.8,-2.6,456.9565,buy,51.092384,12.7
+UDR,"UDR, Inc.",Real Estate,38.71,14.05,2027-02-10,47,10.7,6.0,40.40476,buy,18.259434,14.4
+VRT,"Vertiv Holdings, LLC",Industrials,185.55,71.45,2027-02-10,47,14.7,7.0,306.886,strong_buy,34.682243,20.2
+WAT,Waters Corporation,Healthcare,486.12,47.78,2027-02-10,47,28.0,6.9,516.9437,buy,203.39748,11.0
+ZBH,"Zimmer Biomet Holdings, Inc.",Healthcare,106.63,20.18,2027-02-10,47,19.5,-3.1,118.04348,buy,26.926767,11.0
+AMAT,"Applied Materials, Inc.",Technology,297.52,234.19,2027-02-11,48,16.4,-4.4,539.6857,strong_buy,23.575277,18.7
+CBRE,CBRE Group Inc,Real Estate,139.8,40.29,2027-02-11,48,-13.1,1.4,170.75,buy,29.93576,12.3
+DLR,"Digital Realty Trust, Inc.",Real Estate,174.65,67.24,2027-02-11,48,16.1,5.7,221.90909,strong_buy,73.691986,12.2
+DXCM,"DexCom, Inc.",Healthcare,81.62,30.44,2027-02-11,48,23.0,-3.8,97.11111,strong_buy,32.13386,16.5
+ES,Eversource Energy (D/B/A),Utilities,70.31,26.48,2027-02-11,48,9.3,-2.0,73.2,hold,18.55145,8.9
+ETR,Entergy Corporation,Utilities,106.73,51.0,2027-02-11,48,18.3,-0.5,122.90476,buy,24.423342,7.4
+EXC,Exelon Corporation,Utilities,44.05,45.59,2027-02-11,48,4.8,-4.4,47.82353,hold,17.207031,7.7
+IQV,"IQVIA Holdings, Inc.",Healthcare,276.67,45.6,2027-02-11,48,22.7,10.2,311.45,strong_buy,33.65815,11.5
+IR,Ingersoll Rand Inc.,Industrials,85.41,32.8,2027-02-11,48,7.9,2.7,97.06933,buy,24.195469,12.6
+KIM,Kimco Realty Corporation (HC),Real Estate,25.04,16.64,2027-02-11,48,29.2,-2.8,27.48864,buy,23.401869,
+MCD,McDonald's Corporation,Consumer Cyclical,287.03,202.58,2027-02-11,48,-3.6,2.0,298.7,buy,22.708069,6.6
+PCG,Pacific Gas & Electric Co.,Utilities,15.01,33.06,2027-02-11,48,-5.7,5.3,18.15625,buy,11.118519,9.6
+TWLO,Twilio Inc.,Technology,176.22,27.27,2027-02-11,48,23.9,-2.5,262.38483,buy,22.534527,20.8
+VMRK,Vivmark Residential,Real Estate,68.72,53.24,2027-02-11,48,14.1,5.2,72.56364,buy,,9.3
+VRTX,Vertex Pharmaceuticals Incorpor,Healthcare,525.41,133.21,2027-02-11,48,15.9,-6.9,598.1429,buy,33.810165,15.0
+FRT,Federal Realty Investment Trust,Real Estate,110.4,9.55,2027-02-12,49,14.2,-3.4,127.63158,buy,22.08,5.0
+ALLE,Allegion plc,Industrials,182.76,15.41,2027-02-16,53,16.5,-4.6,200.18182,buy,22.703104,10.3
+DTE,DTE Energy Company,Utilities,137.79,28.68,2027-02-16,53,10.5,1.0,153.7,buy,21.004572,8.3
+DVN,Devon Energy Corporation,Energy,43.59,49.68,2027-02-16,53,22.2,3.5,58.0,strong_buy,10.232394,10.7
+FE,FirstEnergy Corp.,Utilities,45.8,26.8,2027-02-16,53,6.4,-3.8,51.67857,buy,22.125605,7.1
+GPC,Genuine Parts Company,Consumer Cyclical,119.51,16.48,2027-02-16,53,0.8,-2.7,138.1,buy,459.65387,10.0
+NPO,Enpro Inc.,Industrials,264.18,5.59,2027-02-16,53,23.9,2.4,351.6,buy,89.85714,31.7
+RSG,"Republic Services, Inc.",Industrials,248.44,75.68,2027-02-16,53,18.6,-2.3,260.76,buy,34.079563,9.0
+VMC,Vulcan Materials Company (Holdi,Basic Materials,286.24,36.74,2027-02-16,53,1.1,-1.6,320.56522,buy,33.874557,9.3
+AWK,"American Water Works Company, I",Utilities,153.79,30.62,2027-02-17,54,21.0,0.6,142.8,hold,26.607264,8.5
+EIX,Edison International,Utilities,64.84,24.95,2027-02-17,54,14.1,2.3,63.82143,hold,6.8905416,12.4
+GPN,Global Payments Inc.,Industrials,90.33,23.9,2027-02-17,54,18.2,-5.7,109.5,buy,161.30357,12.2
+INVH,Invitation Homes Inc.,Real Estate,28.29,16.36,2027-02-17,54,5.3,1.7,32.45652,buy,24.81579,9.2
+MCO,Moody's Corporation,Financial Services,485.5,83.71,2027-02-17,54,-4.1,-0.0,557.13635,buy,29.621721,8.0
+OMC,Omnicom Group Inc.,Communication Services,91.25,24.9,2027-02-17,54,17.6,1.6,104.27273,buy,92.171715,11.5
+TPL,Texas Pacific Land Corporation,Energy,279.17,19.26,2027-02-17,54,-2.2,7.1,319.0,none,32.76643,19.7
+VRSK,"Verisk Analytics, Inc.",Industrials,215.45,27.64,2027-02-17,54,-2.7,5.5,235.63556,buy,32.64394,13.0
+CDNS,"Cadence Design Systems, Inc.",Technology,279.62,76.72,2027-02-18,55,-10.5,-5.2,409.28458,strong_buy,55.590454,14.3
+CNP,"CenterPoint Energy, Inc (Holdin",Utilities,40.84,27.07,2027-02-18,55,9.0,1.1,44.28947,buy,23.471264,6.0
+CPRT,"Copart, Inc.",Industrials,34.14,29.78,2027-02-18,55,-12.8,2.9,38.54545,buy,22.91275,11.1
+ED,"Consolidated Edison, Inc.",Utilities,118.09,43.83,2027-02-18,55,22.7,-1.9,114.32353,hold,18.774244,6.1
+EVRG,"Evergy, Inc.",Utilities,84.62,19.84,2027-02-18,55,20.7,-3.6,92.67857,buy,18.846327,7.0
+EXR,Extra Space Storage Inc,Real Estate,159.13,34.71,2027-02-18,55,27.8,-0.4,168.3,buy,32.3435,9.9
+FIX,"Comfort Systems USA, Inc.",Industrials,1191.33,41.68,2027-02-18,55,27.9,8.3,1654.6154,buy,25.730669,17.7
+LNT,Alliant Energy Corporation,Utilities,71.31,18.5,2027-02-18,55,13.1,-2.5,77.23077,buy,19.86351,8.1
+NEM,Newmont Corporation,Basic Materials,108.69,112.95,2027-02-18,55,9.8,7.1,131.9857,buy,12.609049,13.0
+ONTO,Onto Innovation Inc.,Technology,168.72,8.28,2027-02-18,55,6.9,-2.0,319.0,strong_buy,55.5,26.7
+WMT,Walmart Inc.,Consumer Defensive,124.71,987.51,2027-02-18,55,12.9,-5.3,136.5238,buy,47.060375,8.7
+PPL,PPL Corporation,Utilities,33.46,25.19,2027-02-19,56,-1.3,-4.6,40.44444,buy,19.229885,8.1
+D,"Dominion Energy, Inc.",Utilities,66.98,58.91,2027-02-22,59,19.0,-0.5,70.91667,buy,22.105612,7.3
+DPZ,Domino's Pizza Inc,Consumer Cyclical,378.61,12.45,2027-02-22,59,-7.1,5.3,361.35715,buy,20.860054,21.7
+ERIE,Erie Indemnity Company,Financial Services,254.04,13.28,2027-02-22,59,-9.3,-9.2,,none,23.073568,12.7
+FANG,"Diamondback Energy, Inc.",Energy,174.95,51.56,2027-02-22,59,19.1,-2.9,232.2,buy,23.546434,11.8
+AMT,American Tower Corporation (REI,Real Estate,204.29,94.74,2027-02-23,60,19.9,10.7,217.83333,strong_buy,28.77324,9.4
+EQT,EQT Corporation,Energy,48.75,30.5,2027-02-23,60,-8.0,-5.4,64.95833,buy,11.552134,12.5
+HD,"Home Depot, Inc. (The)",Consumer Cyclical,332.4,331.69,2027-02-23,60,-0.7,-7.4,375.65625,buy,22.939959,10.3
+HSIC,"Henry Schein, Inc.",Healthcare,86.53,9.56,2027-02-23,60,14.5,-2.5,97.2,buy,23.706848,11.6
+KDP,Keurig Dr Pepper Inc.,Consumer Defensive,33.41,47.7,2027-02-23,60,23.1,-6.2,38.88095,buy,30.099098,11.1
+MDT,Medtronic plc.,Healthcare,94.26,115.6,2027-02-23,60,1.4,-1.1,108.0,buy,18.057472,9.0
+O,Realty Income Corporation,Real Estate,59.93,57.15,2027-02-23,60,11.6,-0.1,63.86905,hold,41.047943,6.2
+EBAY,eBay Inc.,Consumer Cyclical,98.54,43.26,2027-02-24,61,14.5,-14.5,127.25926,buy,21.515284,15.1
+HONA,Honeywell Aerospace Inc.,Industrials,174.0,55.16,2027-02-24,61,-12.8,10.2,190.1875,hold,49.291786,15.9
+LOW,"Lowe's Companies, Inc.",Consumer Cyclical,219.4,123.09,2027-02-24,61,-7.0,-6.9,249.75758,buy,18.40604,11.0
+SNPS,"Synopsys, Inc.",Technology,425.73,81.01,2027-02-24,61,-9.4,5.1,595.0676,strong_buy,103.58394,18.0
+TJX,"TJX Companies, Inc. (The)",Consumer Cyclical,139.58,152.72,2027-02-24,61,-8.0,-4.5,165.15,buy,25.332123,10.2
+UHS,"Universal Health Services, Inc.",Healthcare,198.05,11.42,2027-02-24,61,-8.7,4.0,196.17647,buy,8.29008,16.9
+VICI,VICI Properties Inc.,Real Estate,24.09,26.53,2027-02-24,61,-8.0,-2.2,29.28125,buy,11.152778,9.4
+AEP,American Electric Power Company,Utilities,126.73,69.01,2027-02-25,62,13.3,-0.7,141.86365,buy,20.707518,7.6
+EME,"EMCOR Group, Inc.",Industrials,690.09,30.21,2027-02-25,62,13.0,9.8,858.8,buy,19.950565,18.6
+ESTC,Elastic N.V.,Technology,78.16,8.26,2027-02-25,62,3.6,-5.8,101.96154,buy,19.638191,28.5
+MNST,Monster Beverage Corporation,Consumer Defensive,44.52,87.15,2027-02-25,62,16.1,4.5,50.4,buy,40.472725,11.4
+PEG,Public Service Enterprise Group,Utilities,75.58,37.68,2027-02-25,62,-2.6,1.4,81.44737,buy,21.350283,8.9
+PNW,Pinnacle West Capital Corporati,Utilities,99.77,12.09,2027-02-25,62,16.6,-3.4,107.97059,buy,18.753757,9.0
+SO,Southern Company (The),Utilities,94.38,109.88,2027-02-25,62,11.8,-0.7,98.75,hold,21.547943,6.8
+SOLV,Solventum Corporation,Healthcare,90.23,15.34,2027-02-25,62,13.9,3.5,98.85714,buy,101.38203,14.4
+SRE,DBA Sempra,Utilities,79.34,51.9,2027-02-25,62,-7.4,1.1,96.94737,buy,16.989292,10.5
+BRK-B,Berkshire Hathaway Inc. New,Financial Services,587.84,1248.88,2027-03-01,66,16.9,1.5,564.6667,none,16.452282,6.8
+FERG,Ferguson Enterprises Inc.,Industrials,241.89,46.84,2027-03-01,66,10.7,-5.9,292.0,buy,22.884579,16.6
+SBAC,SBA Communications Corporation,Real Estate,192.57,20.11,2027-03-01,66,2.2,10.2,222.0,buy,20.795897,14.9
+XYZ,"Block, Inc.",Technology,74.35,44.95,2027-03-01,66,14.2,-2.3,101.22556,buy,96.55844,17.2
+AZO,"AutoZone, Inc.",Consumer Cyclical,3055.06,48.55,2027-03-02,67,-9.9,-10.3,3631.36,buy,19.205757,11.8
+BF-B,Brown Forman Inc,Consumer Defensive,27.75,12.73,2027-03-03,68,10.2,-5.6,28.96471,hold,17.788462,13.2
+COST,Costco Wholesale Corporation,Consumer Defensive,1051.81,466.77,2027-03-04,69,26.1,-3.2,1119.4722,buy,47.984035,8.2
+KR,Kroger Company (The),Consumer Defensive,69.17,40.32,2027-03-04,69,13.2,-0.9,73.17391,buy,14.030426,11.3
+ROST,"Ross Stores, Inc.",Consumer Cyclical,193.74,61.62,2027-03-04,69,8.4,-13.0,264.0,buy,22.554132,12.9
+VEEV,Veeva Systems Inc.,Healthcare,274.38,44.93,2027-03-10,75,22.9,0.9,319.47644,buy,42.342594,14.9
+CIEN,Ciena Corporation,Technology,267.35,37.9,2027-03-11,76,14.3,10.1,373.2138,buy,46.739513,28.1
+DG,Dollar General Corporation,Consumer Defensive,139.51,30.47,2027-03-11,76,7.1,0.2,148.06667,buy,17.637167,13.8
+PD,"PagerDuty, Inc.",Technology,16.74,1.31,2027-03-11,76,27.7,10.6,15.85714,none,46.499996,43.0
+ULTA,"Ulta Beauty, Inc.",Consumer Cyclical,612.46,25.71,2027-03-11,76,1.2,-4.7,696.8,buy,21.687677,14.0
+DLTR,"Dollar Tree, Inc.",Consumer Defensive,147.31,27.39,2027-03-15,80,19.8,-3.2,153.42308,hold,17.834139,14.7
+WSM,"Williams-Sonoma, Inc.",Consumer Cyclical,177.08,20.73,2027-03-17,82,0.5,-16.6,242.33333,buy,17.411997,16.7
+ACN,Accenture plc,Technology,225.76,133.15,2027-03-18,83,-13.4,-6.1,244.7636,buy,16.03409,16.3
+CTAS,Cintas Corporation,Industrials,228.32,90.69,2027-03-24,89,22.6,0.3,234.8125,buy,44.33398,13.8
+PAYX,"Paychex, Inc.",Technology,112.92,40.2,2027-03-24,89,5.1,-4.7,118.73333,hold,22.316206,16.4
+CCL,Carnival Corporation Ltd.,Consumer Cyclical,30.51,40.73,2027-03-29,94,2.0,9.0,36.3037,buy,14.125,17.0
+FDS,FactSet Research Systems Inc.,Financial Services,310.44,10.94,2027-03-30,95,8.9,-4.0,317.17648,hold,20.343382,22.0

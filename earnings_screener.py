@@ -120,6 +120,27 @@ def days_until(date_obj) -> int | None:
     return (target - today).days
 
 
+# Tickers whose data could not be fetched, so failures aren't mistaken for "filtered out"
+FETCH_ERRORS: list[str] = []
+
+
+def price_changes(close: pd.Series, today: pd.Timestamp) -> tuple[float, float] | None:
+    """
+    (YTD %, 30-calendar-day %) from a date-indexed close series.
+
+    YTD base is the last close of the previous year, or the first available close
+    for stocks listed this year. The 30-day base is the nearest trading day on or
+    before today - 30 days, matching pre_earnings_30d_momentum in the classifier.
+    """
+    start_30d = close[close.index <= today - timedelta(days=30)]
+    if start_30d.empty:
+        return None
+    prior_year = close[close.index < pd.Timestamp(today.year, 1, 1)]
+    ytd_base = prior_year.iloc[-1] if not prior_year.empty else close.iloc[0]
+    current = close.iloc[-1]
+    return (current / ytd_base - 1) * 100, (current / start_30d.iloc[-1] - 1) * 100
+
+
 def screen_ticker(ticker: str) -> dict | None:
     """Fetch data for one ticker and return a result row if it passes all filters."""
     try:
@@ -138,9 +159,10 @@ def screen_ticker(ticker: str) -> dict | None:
                 d for d in cal.index
                 if d.to_pydatetime().replace(tzinfo=None) > now_naive
             ] if cal is not None and not cal.empty else []
-            next_earnings = future_dates[0].to_pydatetime().replace(tzinfo=None) if future_dates else None
+            next_earnings = min(future_dates).to_pydatetime().replace(tzinfo=None) if future_dates else None
         except Exception:
-            next_earnings = None
+            FETCH_ERRORS.append(ticker)
+            return None
 
         if next_earnings is None:
             return None
@@ -150,17 +172,21 @@ def screen_ticker(ticker: str) -> dict | None:
             return None
 
         # Price history for YTD and 30-day change
-        hist = tk.history(period="1y")
+        # (400 days always reaches back past the previous year-end)
+        today = pd.Timestamp(datetime.now().date())
+        hist = tk.history(start=(today - timedelta(days=400)).strftime("%Y-%m-%d"))
         hist = hist.dropna(subset=["Close"])
-        if hist.empty or len(hist) < 30:
+        if hist.empty:
+            FETCH_ERRORS.append(ticker)
             return None
+        close = hist["Close"]
+        close.index = close.index.tz_localize(None).normalize()
 
-        current_price = hist["Close"].iloc[-1]
-        year_start_price = hist["Close"].iloc[0]
-        thirty_day_price = hist["Close"].iloc[-30]
-
-        ytd_change_pct = ((current_price - year_start_price) / year_start_price) * 100
-        thirty_day_change_pct = ((current_price - thirty_day_price) / thirty_day_price) * 100
+        changes = price_changes(close, today)
+        if changes is None:
+            return None
+        current_price = close.iloc[-1]
+        ytd_change_pct, thirty_day_change_pct = changes
 
         if not (MIN_YTD_CHANGE_PCT <= ytd_change_pct <= MAX_YTD_CHANGE_PCT):
             return None
@@ -183,6 +209,7 @@ def screen_ticker(ticker: str) -> dict | None:
         }
 
     except Exception:
+        FETCH_ERRORS.append(ticker)
         return None
 
 
@@ -281,6 +308,10 @@ def run_screener():
             print(f"   [MATCH] {ticker} -- earnings in {row['days_to_earnings']}d, "
                   f"YTD {row['ytd_change_pct']}%, 30d {row['30d_change_pct']}%")
         time.sleep(REQUEST_DELAY_SEC)
+
+    if FETCH_ERRORS:
+        print(f"\n[!] {len(FETCH_ERRORS)} tickers failed to fetch and were NOT screened: "
+              f"{', '.join(FETCH_ERRORS)}")
 
     if not results:
         print("\n[!] No matches found. Try loosening MAX_YTD_CHANGE_PCT or widening the earnings window.")
