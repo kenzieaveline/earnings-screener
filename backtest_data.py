@@ -1,5 +1,5 @@
 """
-Download and cache the history needed by backtest_screener.py.
+Download and cache the history needed by backtest_screener.py and backtest_drift_60d.py.
 
 Safe to rerun: anything already cached is skipped, so if Yahoo rate-limits the
 download, wait a while and run it again.
@@ -56,22 +56,26 @@ def fetch_earnings(tickers: list[str]) -> None:
 
     def fetch(ticker: str) -> None:
         path = folder / f"{ticker}.csv"
-        if path.exists() or len(limited) >= MAX_RATE_LIMITS:
+        complete = path.exists() and "eps_actual" in path.open().readline()
+        if complete or len(limited) >= MAX_RATE_LIMITS:
             return
         try:
             dates = yf.Ticker(ticker).get_earnings_dates(limit=40)
             if dates is None or dates.empty:
                 limited.append(ticker)
             else:
-                stamps = pd.Series(dates.index.tz_localize(None), name="earnings").drop_duplicates()
-                stamps.sort_values().to_csv(path, index=False)
+                out = pd.DataFrame({"earnings": dates.index.tz_localize(None),
+                                    "eps_estimate": dates["EPS Estimate"].to_numpy(),
+                                    "eps_actual": dates["Reported EPS"].to_numpy()})
+                out.drop_duplicates("earnings").sort_values("earnings").to_csv(path, index=False)
         except Exception:
             limited.append(ticker)
         time.sleep(DELAY_SEC)
 
     with ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(fetch, tickers))
-    missing = [t for t in tickers if not (folder / f"{t}.csv").exists()]
+    missing = [t for t in tickers if not (folder / f"{t}.csv").exists()
+               or "eps_actual" not in (folder / f"{t}.csv").open().readline()]
     print(f"Earnings dates: {len(tickers) - len(missing)} tickers, missing {len(missing)}: {missing[:15]}")
 
 
