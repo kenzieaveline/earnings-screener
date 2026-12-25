@@ -1,15 +1,19 @@
 """
-Module 6 classifier training — beat vs not_beat (binary).
+Module 6 classifier training: beat vs not_beat (binary), time-based evaluation.
 'meet' (5.4%) is folded into 'not_beat' since it's too rare to model separately.
 
-Model A (core)  : trailing_4q_beat_rate + pre_earnings_30d_momentum  (full 1330 rows)
-Model B (rich)  : + net_analyst_rating_change_90d + sector_momentum   (924 non-NaN rows)
+Model A (core) : trailing_4q_beat_rate + pre_earnings_30d_momentum
+Model B (rich) : + net_analyst_rating_change_90d + sector_momentum
 
-WARNING printed below about random split.
+Evaluation:
+  1. Holdout: train on earnings before TEST_START, test on or after it.
+  2. Walk-forward: for each year, train on all earlier years, test on that year.
+
+A and B are compared on the SAME rows (those where all four features exist).
+A reference score, each ticker's beat rate in the training period, shows how
+much of the AUC is available from ticker identity alone.
+Confidence intervals resample whole tickers, since rows within one are correlated.
 """
-
-import warnings
-warnings.filterwarnings("ignore")
 
 import numpy as np
 import pandas as pd
@@ -17,6 +21,7 @@ from sklearn.calibration import calibration_curve
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 INPUT_CSV    = "earnings_history.csv"
@@ -26,122 +31,117 @@ FEATURES_B   = ["trailing_4q_beat_rate", "pre_earnings_30d_momentum",
 RANDOM_STATE = 42
 TEST_SIZE    = 0.20
 N_CAL_BINS   = 4
+TEST_START   = "2022-01-01"
+FIRST_WALK_YEAR = 2018
+N_BOOT       = 1000
 
 
-def prep(df: pd.DataFrame, features: list[str]) -> tuple:
-    sub = df.dropna(subset=features).copy()
-    y   = (sub["beat_miss_meet"] == "beat").astype(int)
-    X   = sub[features]
-    return X, y, len(sub)
+def fit_predict(train: pd.DataFrame, test: pd.DataFrame, features: list[str]) -> tuple:
+    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+    model.fit(train[features], train["y"])
+    return model.predict_proba(test[features])[:, 1], model[-1].coef_[0]
 
 
-def evaluate(X, y, n_rows, features, label) -> dict:
-    beat_rate     = y.mean()
-    baseline_acc  = max(beat_rate, 1 - beat_rate)
-    majority_name = "beat" if beat_rate >= 0.5 else "not_beat"
-
-    X_tr, X_te, y_tr, y_te = train_test_split(
-        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
-    )
-
-    scaler = StandardScaler()
-    X_tr_s = scaler.fit_transform(X_tr)
-    X_te_s = scaler.transform(X_te)
-
-    model  = LogisticRegression(max_iter=1000, random_state=RANDOM_STATE)
-    model.fit(X_tr_s, y_tr)
-
-    y_pred = model.predict(X_te_s)
-    y_prob = model.predict_proba(X_te_s)[:, 1]
-
-    acc = accuracy_score(y_te, y_pred)
-    auc = roc_auc_score(y_te, y_prob)
-
-    frac_pos, mean_pred = calibration_curve(y_te, y_prob, n_bins=N_CAL_BINS, strategy="quantile")
-
-    return {
-        "label":        label,
-        "n_rows":       n_rows,
-        "n_train":      len(X_tr),
-        "n_test":       len(X_te),
-        "beat_rate":    beat_rate,
-        "baseline_acc": baseline_acc,
-        "majority":     majority_name,
-        "acc":          acc,
-        "delta":        acc - baseline_acc,
-        "auc":          auc,
-        "cal_pred":     mean_pred,
-        "cal_actual":   frac_pos,
-        "features":     features,
-        "coef":         list(zip(features, model.coef_[0])),
-    }
+def ticker_prior(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+    """Each ticker's training-period beat rate (overall rate if unseen)."""
+    rates = train.groupby("ticker")["y"].mean()
+    return test["ticker"].map(rates).fillna(train["y"].mean()).to_numpy()
 
 
-def print_model(r: dict):
-    w = 62
-    print(f"\n{'='*w}")
-    print(f"  {r['label']}")
-    print(f"  Features : {r['features']}")
-    print(f"  Rows     : {r['n_rows']}  (train {r['n_train']} / test {r['n_test']})")
-    print(f"  Beat rate: {r['beat_rate']:.1%}  ->  baseline = always predict '{r['majority']}'")
-    print(f"{'='*w}")
-    print(f"  Naive baseline accuracy : {r['baseline_acc']:.3f}")
-    print(f"  Test accuracy           : {r['acc']:.3f}  ({r['delta']:+.3f} vs baseline)")
-    print(f"  Test AUC                : {r['auc']:.3f}")
-    print(f"\n  Calibration ({N_CAL_BINS} equal-frequency bins on test set):")
-    print(f"    {'Bin':>3}  {'Mean predicted prob':>20}  {'Actual beat rate':>17}  {'Diff':>7}")
-    for i, (mp, fp) in enumerate(zip(r["cal_pred"], r["cal_actual"]), 1):
-        print(f"    {i:>3}  {mp:>20.3f}  {fp:>17.3f}  {fp-mp:>+7.3f}")
-    print(f"\n  Coefficients (on standardised features):")
-    for feat, coef in r["coef"]:
-        print(f"    {feat:<40} {coef:+.4f}")
+def bootstrap(test: pd.DataFrame, scores: dict) -> pd.DataFrame:
+    """AUC of every score on the same ticker-level resamples."""
+    rng    = np.random.default_rng(RANDOM_STATE)
+    y      = test["y"].to_numpy()
+    groups = list(test.groupby("ticker").indices.values())
+    draws  = []
+    for _ in range(N_BOOT):
+        idx = np.concatenate([groups[i] for i in rng.integers(len(groups), size=len(groups))])
+        if y[idx].min() == y[idx].max():
+            continue
+        draws.append({k: roc_auc_score(y[idx], v[idx]) for k, v in scores.items()})
+    return pd.DataFrame(draws)
 
 
-def print_summary(ra: dict, rb: dict):
-    w = 62
-    print(f"\n{'='*w}")
-    print(f"  SIDE-BY-SIDE SUMMARY")
-    print(f"{'='*w}")
-    rows = [
-        ("Rows used",      f"{ra['n_rows']:>8d}",      f"{rb['n_rows']:>8d}"),
-        ("Train / Test",   f"{ra['n_train']:>5d} / {ra['n_test']:<5d}",
-                           f"{rb['n_train']:>5d} / {rb['n_test']:<5d}"),
-        ("Beat rate",      f"{ra['beat_rate']:>8.1%}",  f"{rb['beat_rate']:>8.1%}"),
-        ("Baseline acc",   f"{ra['baseline_acc']:>8.3f}",f"{rb['baseline_acc']:>8.3f}"),
-        ("Test accuracy",  f"{ra['acc']:>8.3f}",        f"{rb['acc']:>8.3f}"),
-        ("vs baseline",    f"{ra['delta']:>+8.3f}",     f"{rb['delta']:>+8.3f}"),
-        ("Test AUC",       f"{ra['auc']:>8.3f}",        f"{rb['auc']:>8.3f}"),
-    ]
-    print(f"  {'Metric':<18}  {'Model A':>14}  {'Model B':>14}")
-    print(f"  {'-'*50}")
-    for label, va, vb in rows:
-        print(f"  {label:<18}  {va:>14}  {vb:>14}")
-    print()
+def ci(values: pd.Series) -> str:
+    lo, hi = np.percentile(values, [2.5, 97.5])
+    return f"[{lo:+.3f}, {hi:+.3f}]"
+
+
+def report_holdout(df: pd.DataFrame, models: dict, title: str):
+    train = df[df["earnings_date"] < TEST_START]
+    test  = df[df["earnings_date"] >= TEST_START]
+    y     = test["y"].to_numpy()
+
+    print(f"\n{'='*70}\n  {title}\n{'='*70}")
+    print(f"  Train: {len(train)} rows, {train['earnings_date'].min():%Y-%m-%d} to "
+          f"{train['earnings_date'].max():%Y-%m-%d}, beat rate {train['y'].mean():.1%}")
+    print(f"  Test : {len(test)} rows, {test['earnings_date'].min():%Y-%m-%d} to "
+          f"{test['earnings_date'].max():%Y-%m-%d}, beat rate {test['y'].mean():.1%}")
+
+    scores, coefs = {}, {}
+    for name, features in models.items():
+        scores[name], coefs[name] = fit_predict(train, test, features)
+    scores["Ticker prior"] = ticker_prior(train, test)
+    boot = bootstrap(test, scores)
+
+    majority = int(train["y"].mean() >= 0.5)
+    print(f"\n  Majority-class accuracy on test: {accuracy_score(y, np.full(len(y), majority)):.3f}")
+    print(f"\n  {'Score':<14}{'AUC':>7}  {'95% CI':<18}{'Accuracy':>9}")
+    for name, p in scores.items():
+        print(f"  {name:<14}{roc_auc_score(y, p):>7.3f}  {ci(boot[name]):<18}"
+              f"{accuracy_score(y, p >= 0.5):>9.3f}")
+
+    names = list(models)
+    pairs = [(b, a) for a, b in zip(names, names[1:])] + [(n, "Ticker prior") for n in names]
+    print("\n  AUC differences:")
+    for hi, lo in pairs:
+        diff = roc_auc_score(y, scores[hi]) - roc_auc_score(y, scores[lo])
+        print(f"    {hi} - {lo:<14}{diff:>+7.3f}  {ci(boot[hi] - boot[lo])}")
+
+    for name, features in models.items():
+        actual, pred = calibration_curve(y, scores[name], n_bins=N_CAL_BINS, strategy="quantile")
+        print(f"\n  {name} calibration (predicted -> actual): "
+              + ", ".join(f"{p:.2f}->{a:.2f}" for p, a in zip(pred, actual)))
+        print("  Standardised coefficients: "
+              + ", ".join(f"{f} {c:+.3f}" for f, c in zip(features, coefs[name])))
+
+
+def report_walk_forward(df: pd.DataFrame, models: dict):
+    print(f"\n{'='*70}\n  WALK-FORWARD (train on all earlier years; A and B on same rows)\n{'='*70}")
+    year = df["earnings_date"].dt.year
+    out  = []
+    for test_year in range(FIRST_WALK_YEAR, year.max() + 1):
+        train, test = df[year < test_year], df[year == test_year]
+        if test["y"].nunique() < 2:
+            continue
+        rec = {"year": str(test_year), "n": len(test), "not_beat": int((test["y"] == 0).sum())}
+        for name, features in models.items():
+            rec[name] = roc_auc_score(test["y"], fit_predict(train, test, features)[0])
+        rec["Ticker prior"] = roc_auc_score(test["y"], ticker_prior(train, test))
+        out.append(rec)
+    res = pd.DataFrame(out)
+    print(res.to_string(index=False, float_format="%.3f"))
+    cols = list(models) + ["Ticker prior"]
+    print("  Mean AUC: " + ", ".join(f"{c} {res[c].mean():.3f}" for c in cols))
+
+
+def report_random_reference(df: pd.DataFrame, models: dict):
+    train, test = train_test_split(df, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=df["y"])
+    aucs = ", ".join(f"{n} {roc_auc_score(test['y'], fit_predict(train, test, f)[0]):.3f}"
+                     for n, f in models.items())
+    print(f"\n  Old random split, same rows, for reference only: {aucs}")
 
 
 def main():
-    print("\n" + "!" * 62)
-    print("  *** RANDOM SPLIT WARNING ***")
-    print("  Train/test split is random (stratified, 80/20).")
-    print("  Quarterly earnings data has a time dimension: rows from")
-    print("  the same ticker appear in both train and test, and the")
-    print("  model can implicitly learn per-ticker patterns rather")
-    print("  than generalisable features. Metrics below will likely")
-    print("  be OPTIMISTIC. Replace with a time-based split before")
-    print("  drawing conclusions (e.g. train <= 2021, test >= 2022).")
-    print("!" * 62)
+    df = pd.read_csv(INPUT_CSV, parse_dates=["earnings_date"])
+    df["y"] = (df["beat_miss_meet"] == "beat").astype(int)
+    complete = df.dropna(subset=FEATURES_B)
+    both     = {"Model A": FEATURES_A, "Model B": FEATURES_B}
 
-    df = pd.read_csv(INPUT_CSV)
-
-    Xa, ya, na = prep(df, FEATURES_A)
-    Xb, yb, nb = prep(df, FEATURES_B)
-
-    ra = evaluate(Xa, ya, na, FEATURES_A, "MODEL A  —  core (2 features, full dataset)")
-    rb = evaluate(Xb, yb, nb, FEATURES_B, "MODEL B  —  rich (4 features, non-NaN subset)")
-
-    print_model(ra)
-    print_model(rb)
-    print_summary(ra, rb)
+    report_holdout(df.dropna(subset=FEATURES_A), {"Model A": FEATURES_A}, "HOLDOUT: Model A, full dataset")
+    report_holdout(complete, both, "HOLDOUT: Model A vs B, same rows")
+    report_walk_forward(complete, both)
+    report_random_reference(complete, both)
 
 
 if __name__ == "__main__":
