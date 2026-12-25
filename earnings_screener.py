@@ -43,6 +43,7 @@ MIN_MARKET_CAP       = 300_000_000   # Skip illiquid micro caps below $300M
 REQUEST_DELAY_SEC    = 0.3     # Be polite to Yahoo Finance — avoid getting rate limited
 
 OUTPUT_CSV = "earnings_screener_results.csv"
+TOP_N_TO_PRINT = 20           # Quietest matches shown in the terminal (the CSV has them all)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -60,10 +61,10 @@ AI_TECH_FOCUS_LIST = [
     "ONTO", "LRCX", "KLAC", "ENTG", "COHR", "POWI", "ALAB", "ASTS",
     "RKLB", "IONQ", "QBTS", "RGTI", "SOUN", "BBAI", "AI", "PATH",
     "GTLB", "MNDY", "DDOG", "ESTC", "S", "CRWD", "ZS", "OKTA",
-    "NET", "FSLY", "CFLT", "MDB", "TEAM", "HUBS", "BILL", "PCTY",
-    "SMAR", "PD", "DOCN", "FROG", "APPN", "BRZE", "AMPL", "GTLS",
+    "NET", "FSLY", "MDB", "TEAM", "HUBS", "BILL", "PCTY",
+    "PD", "DOCN", "FROG", "APPN", "BRZE", "AMPL",
     "FN", "NPO", "BE", "PLUG", "FCEL", "CEG", "VST", "NRG",
-    "TSEM", "DIOD", "SLAB", "SYNA", "QRVO", "SWKS", "MTSI", "AOSL",
+    "TSEM", "DIOD", "SLAB", "SYNA", "SWKS", "MTSI", "AOSL",
 ]
 
 def get_sp500_tickers() -> list[str]:
@@ -292,6 +293,24 @@ def compute_expected_move(ticker: str, earnings_date: str) -> float | None:
         return None
 
 
+def rank_by_quietness(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Add quiet_rank (1 = has moved least) and sort by it.
+
+    Averages each stock's percentile for the size of its YTD move and of its
+    30-day move, up or down. Ties go to the larger company. This orders the
+    research list; it does not predict returns.
+    """
+    movement = (df["ytd_change_pct"].abs().rank(pct=True)
+                + df["30d_change_pct"].abs().rank(pct=True)) / 2
+    df = (df.assign(_movement=movement)
+            .sort_values(["_movement", "market_cap_b"], ascending=[True, False])
+            .drop(columns=["_movement", "quiet_rank"], errors="ignore")
+            .reset_index(drop=True))
+    df.insert(0, "quiet_rank", df.index + 1)
+    return df
+
+
 def run_screener():
     universe = get_universe()
     results = []
@@ -324,12 +343,12 @@ def run_screener():
         row["expected_move_pct"] = compute_expected_move(row["ticker"], row["next_earnings_date"])
         time.sleep(REQUEST_DELAY_SEC)
 
-    df = pd.DataFrame(results)
-    df = df.sort_values("days_to_earnings")
+    df = rank_by_quietness(pd.DataFrame(results))
     df.to_csv(OUTPUT_CSV, index=False)
 
     print(f"\n[DONE] {len(df)} candidates saved to {OUTPUT_CSV}\n")
-    print(df.to_string(index=False))
+    print(f"Top {min(TOP_N_TO_PRINT, len(df))} quietest (least price movement so far):\n")
+    print(df.head(TOP_N_TO_PRINT).to_string(index=False))
     print(
         "\n[!] REMINDER: This is a screener, not a recommendation. Each candidate still "
         "needs manual research -- read recent news, check why it's quiet, check the "

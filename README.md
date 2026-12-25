@@ -19,7 +19,7 @@ environment does not have.**
 3. Install dependencies:
 
    ```bash
-   pip install yfinance pandas requests
+   pip install yfinance pandas requests scikit-learn
    ```
 
 4. Run it:
@@ -29,25 +29,37 @@ environment does not have.**
    ```
 
 It will take a few minutes (intentionally rate-limited so Yahoo Finance doesn't
-block the requests). Results are printed to the terminal and saved to
-`earnings_screener_results.csv`.
+block the requests). The 20 quietest matches are printed to the terminal and all
+matches are saved to `earnings_screener_results.csv`. If any tickers fail to
+download, they are listed at the end of the run. (`scikit-learn` is only needed
+for the classifier described below.)
 
 ---
 
 ## What it actually does
 
-1. Builds a universe of tickers: the live S&P 500 list (pulled from Wikipedia)
-   combined with a curated list of ~70 AI/semiconductor/small-mid cap tech names
+1. Builds a universe of tickers: the live S&P 500 list (pulled from a
+   public GitHub dataset, with Wikipedia as backup)
+   combined with a curated list of ~60 AI/semiconductor/small-mid cap tech names
    (since true Russell 2000 full constituent data is generally paywalled).
 2. For each ticker, pulls:
    - Next earnings date
-   - Current price, YTD % change, trailing 30-day % change
+   - Current price, YTD % change (from last year's final close), 30-calendar-day
+     % change
    - Market cap, sector, analyst target price, P/E ratio
 3. Filters down to only tickers where:
    - Earnings are 30–180 days away (configurable)
-   - YTD change is below 30% (configurable) — i.e. hasn't already run hard
+   - YTD change is between -15% and +30% (configurable) — i.e. hasn't already run
+     hard, and hasn't crashed either
    - 30-day change is below 15% (configurable) — i.e. no recent spike either
    - Market cap is above $300M (avoids illiquid micro-caps)
+4. Adds `expected_move_pct`: the price of an at-the-money call plus put, as a % of
+   the share price, using the first usable options expiry after earnings. It covers
+   all movement until that expiry, not just earnings day, so compare it only
+   between stocks with similar earnings dates. Blank when options are too thin.
+5. Ranks the matches by `quiet_rank`: 1 is the stock that has moved least, up or
+   down, giving equal weight to its YTD and 30-day moves. It sets a research order;
+   it does not predict returns.
 
 ## Tuning it
 
@@ -56,6 +68,7 @@ All the thresholds are constants at the top of `earnings_screener.py`:
 ```python
 MIN_DAYS_TO_EARNINGS = 30
 MAX_DAYS_TO_EARNINGS = 180
+MIN_YTD_CHANGE_PCT   = -15.0
 MAX_YTD_CHANGE_PCT   = 30.0
 MAX_30D_CHANGE_PCT   = 15.0
 MIN_MARKET_CAP       = 300_000_000
@@ -68,6 +81,35 @@ at once.
 To add specific tickers you want covered (e.g. something a friend mentioned, or
 something from NTU Quant Finance Academy chat), just add the ticker string to
 the `AI_TECH_FOCUS_LIST` list near the top of the script.
+
+---
+
+## Beat-probability classifier (experimental, not used by the screener)
+
+`train_classifiers.py` tests whether past data can predict if a company will beat
+its EPS estimate. It uses `earnings_history.csv`: 1,330 past reports from 29 large
+companies.
+
+```bash
+python train_classifiers.py
+```
+
+| Trained through 2021, tested on 2022 to mid-2026 | AUC | Accuracy |
+|---|---|---|
+| Model A: trailing beat rate + 30-day momentum | 0.674 | 0.802 |
+| Model B: A + analyst rating changes + sector momentum | 0.682 | 0.804 |
+| Ticker's past beat rate only | 0.640 | 0.783 |
+| Always predict "beat" | 0.500 | 0.810 |
+
+The signal is weak. Neither model is more accurate than always predicting "beat",
+and neither is clearly better than knowing a company's past beat rate. That is why
+its output is not in the screener results.
+
+The dataset was built by running these in order: `build_earnings_history.py`,
+`add_trailing_beat_rate.py`, `add_momentum_feature.py`,
+`add_analyst_rating_feature.py`, `add_sector_momentum.py`. Rebuilding it takes the
+30 largest companies from the **latest** screener results, so the tickers and
+scores will change.
 
 ---
 
@@ -93,7 +135,7 @@ the `AI_TECH_FOCUS_LIST` list near the top of the script.
 ## Suggested workflow going forward
 
 1. Run this screener locally every 1–2 weeks (or set up a scheduled run).
-2. Take the top 3–5 candidates from the CSV.
+2. Take the top 3–5 candidates from the CSV (lowest `quiet_rank`).
 3. Bring those specific tickers back to Claude in chat — Claude can then verify
    live prices via web search, dig into recent news/catalysts, and help assess
    whether the setup is genuinely interesting or just statistically quiet.
