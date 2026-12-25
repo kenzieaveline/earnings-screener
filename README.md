@@ -121,6 +121,40 @@ Downloaded data is kept in `backtest_cache/`. Delete that folder to fetch fresh 
 
 ---
 
+## Do stocks keep rising after a big earnings beat?
+
+**Not reliably enough to trade.** Two backtests on S&P 500 members, after 0.2% costs
+(percentage points per trade, 95% interval):
+
+| Test | Reports from | Held | vs SPY | vs average stock |
+|---|---|---|---|---|
+| `backtest_drift.py` | 2019 to 2023 | 40 trading days | +0.3 (-1.2 to 2.0) | +0.2 (-0.7 to 1.1) |
+| `backtest_drift_60d.py` | 2019 to 2026 | 60 trading days | +0.8 (-0.7 to 2.5) | +1.0 (-0.02 to 2.1) |
+
+Big beats did do better than other reports (+1.6 points over 60 days, before costs),
+so a small effect may exist. `backtest_drift_60d.py` prints an overall PASS, but its
+rules were too lenient; its header explains why.
+
+## Forward log: testing on earnings that haven't happened yet
+
+`forward_log.py` records signals before their outcomes are known, so they can't be
+fitted to past data. It tracks earnings surprises and 30-day changes in analyst
+estimates. The rules are in the file header and should not change midway.
+
+```bash
+python forward_log.py           # weekly entry, about 5 minutes
+python forward_log.py --score   # results so far
+```
+
+- Run it every week. Reports more than 10 days old are skipped for good.
+- If it says Yahoo is limiting requests, wait an hour and rerun; it fills the gaps.
+- Commit `forward_log/` after each run, so git shows when each signal was recorded.
+- Each trade takes 40 trading days to finish, and there is no verdict until trades
+  have been bought in 12 different months. The first entry was 2026-12-25, so the
+  soonest is around the end of 2027.
+
+---
+
 ## Beat-probability classifier (experimental, not used by the screener)
 
 `train_classifiers.py` tests whether past data can predict if a company will beat
