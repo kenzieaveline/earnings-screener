@@ -87,6 +87,40 @@ the `AI_TECH_FOCUS_LIST` list near the top of the script.
 
 ---
 
+## Does it work? Backtest results
+
+**Not as a way to find run-ups.** Over 93 monthly rounds (December 2018 to August
+2026), the screener's picks did slightly worse before earnings than the stocks it
+rejected. Each round used only prices known that day and followed each stock to the
+last close before its next earnings report.
+
+| Average per round | Rose | Rose 10%+ | Return | Worst 10% fell at least |
+|---|---|---|---|---|
+| Picks | 59.3% | 21.0% | 2.6% | 8.5% |
+| Quietest 20 | 58.2% | 18.9% | 2.2% | 7.4% |
+| Rejected | 59.0% | 29.1% | 4.2% | 11.9% |
+
+- Picks trailed rejected stocks by 1.5 points (95% interval 0.4 to 2.7), or by 1.0
+  (0.1 to 1.9) using only stocks already in the S&P 500 at the time.
+- `quiet_rank` did not improve results.
+- Picks had smaller losses, so treat the output as a list of calmer stocks with
+  earnings coming up, not as likely winners.
+
+Limits: companies that failed or left the index are missing, which probably flatters
+the rejected group. Actual earnings dates stand in for the dates expected at the
+time. Expected move and the $300M market-cap floor could not be tested.
+
+To repeat it (the download takes about 5 minutes, the backtest under a minute):
+
+```bash
+python backtest_data.py
+python backtest_screener.py
+```
+
+Downloaded data is kept in `backtest_cache/`. Delete that folder to fetch fresh data.
+
+---
+
 ## Beat-probability classifier (experimental, not used by the screener)
 
 `train_classifiers.py` tests whether past data can predict if a company will beat
